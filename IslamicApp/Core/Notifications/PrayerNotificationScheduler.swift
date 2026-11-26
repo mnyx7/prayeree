@@ -37,12 +37,14 @@ final class PrayerNotificationScheduler: PrayerNotificationScheduling {
                 guard preference.isEnabled(prayerTime.name) else { continue }
                 guard prayerTime.date > now else { continue }
 
-                let identifier = Self.identifier(for: prayerTime.name, date: dayTimes.date)
-                var components = Calendar.current.dateComponents(
+                let identifier = Self.identifier(for: prayerTime.name, date: dayTimes.date, timeZone: dayTimes.timeZone)
+                var calendar = Calendar(identifier: .gregorian)
+                calendar.timeZone = dayTimes.timeZone
+                var components = calendar.dateComponents(
                     [.year, .month, .day, .hour, .minute],
                     from: prayerTime.date
                 )
-                components.timeZone = .current
+                components.timeZone = dayTimes.timeZone
                 let text = content(prayerTime.name)
                 try? await notificationManager.schedule(
                     identifier: identifier,
@@ -103,10 +105,12 @@ final class PrayerNotificationScheduler: PrayerNotificationScheduling {
         await notificationManager.cancelNotifications(withIdentifiers: identifiers)
     }
 
-    static func identifier(for prayer: PrayerName, date: Date) -> String {
+    static func identifier(for prayer: PrayerName, date: Date, timeZone: TimeZone = .current) -> String {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .gregorian)
         formatter.dateFormat = "yyyyMMdd"
-        formatter.timeZone = .current
+        formatter.timeZone = timeZone
         return "\(identifierPrefix)\(prayer.rawValue).\(formatter.string(from: date))"
     }
 }

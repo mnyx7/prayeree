@@ -12,7 +12,7 @@ struct AppErrorState: View {
     let retryTitle: String
     let onRetry: () -> Void
 
-    init(message: String, retryTitle: String = "Try Again", onRetry: @escaping () -> Void) {
+    init(message: String, retryTitle: String = String(localized: LocalizedKey.Common.tryAgain), onRetry: @escaping () -> Void) {
         self.message = message
         self.retryTitle = retryTitle
         self.onRetry = onRetry

@@ -10,6 +10,101 @@ import XCTest
 
 @MainActor
 final class AppStoreTests: XCTestCase {
+    func testLegacyTranslatedCitiesAreMergedAndStayMerged() {
+        let testEnv = TestEnvironmentFactory.make()
+        let english = City(id: "az-baku", name: "Baku", countryCode: "AZ", coordinates: Coordinates(latitude: 40.4093, longitude: 49.8671), timeZoneIdentifier: "Asia/Baku")
+        let russian = City(id: "az-баку", name: "Баку", countryCode: "AZ", coordinates: Coordinates(latitude: 40.4100, longitude: 49.8680), timeZoneIdentifier: "Asia/Baku")
+        let azerbaijani = City(id: "az-bakı", name: "Bakı", countryCode: "AZ", coordinates: english.coordinates, timeZoneIdentifier: "Asia/Baku")
+        testEnv.preferencesStore.setValue([english, russian], for: "prayerTimes.favoriteCities")
+        testEnv.preferencesStore.setValue([russian, english], for: "prayerTimes.recentCities")
+        let store = AppStore(environment: testEnv.environment)
+        XCTAssertEqual(store.favoriteCities, [english])
+        XCTAssertEqual(store.recentCities, [russian])
+        store.send(.locationSourceModeChanged(.manual(country: Country(code: "AZ"), city: azerbaijani)))
+        XCTAssertEqual(store.favoriteCities.count, 1)
+        XCTAssertEqual(store.recentCities, [azerbaijani])
+        let relaunched = AppStore(environment: testEnv.environment)
+        XCTAssertEqual(relaunched.favoriteCities.count, 1)
+        XCTAssertEqual(relaunched.recentCities.count, 1)
+        store.send(.favoriteCityToggled(russian))
+        XCTAssertTrue(store.favoriteCities.isEmpty)
+    }
+
+    func testCityMatchingKeepsCountriesAndDistantNamesakesSeparate() {
+        let first = City(id: "first", name: "Baku", countryCode: "AZ", coordinates: Coordinates(latitude: 40.4, longitude: 49.8), timeZoneIdentifier: "Asia/Baku")
+        let foreign = City(id: "foreign", name: "Baku", countryCode: "GB", coordinates: first.coordinates, timeZoneIdentifier: "UTC")
+        let distant = City(id: "distant", name: "Baku", countryCode: "AZ", coordinates: Coordinates(latitude: 42, longitude: 49.8), timeZoneIdentifier: "Asia/Baku")
+        XCTAssertFalse(first.representsSameCity(as: foreign))
+        XCTAssertFalse(first.representsSameCity(as: distant))
+    }
+
+    func testSavedTranslatedCitiesMigrateToCanonicalPlaceWithoutChangingLocation() async {
+        let testEnv = TestEnvironmentFactory.make()
+        let coordinates = Coordinates(latitude: 48.137, longitude: 11.575)
+        let english = City(id: "de-munich", name: "Munich", countryCode: "DE", coordinates: coordinates, timeZoneIdentifier: "Europe/Berlin")
+        let german = City(id: "de-munchen", name: "München", countryCode: "DE", coordinates: coordinates, timeZoneIdentifier: "Europe/Berlin")
+        testEnv.preferencesStore.setValue([english, german], for: "prayerTimes.favoriteCities")
+        testEnv.preferencesStore.setValue([german, english], for: "prayerTimes.recentCities")
+        testEnv.locationManager.localize = { city, locale in
+            City(id: "DE|Bavaria|Munich", name: "Munich", countryCode: city.countryCode,
+                 coordinates: city.coordinates, timeZoneIdentifier: city.timeZoneIdentifier,
+                 canonicalPlaceID: "DE|Bavaria|Munich", localizedNames: [locale.identifier: "Munich"])
+        }
+        let store = AppStore(environment: testEnv.environment)
+        store.send(.locationSourceModeChanged(.manual(country: Country(code: "DE"), city: german)))
+        await store.refreshCityNames()?.value
+        XCTAssertEqual(store.favoriteCities.count, 1)
+        XCTAssertEqual(store.recentCities.count, 1)
+        XCTAssertEqual(store.state.selectedCity?.canonicalPlaceID, "DE|Bavaria|Munich")
+        XCTAssertEqual(store.state.resolvedCoordinates, coordinates)
+        if case .manual(_, let city) = store.state.locationSourceMode {
+            XCTAssertEqual(city.id, store.favoriteCities.first?.id)
+        } else { XCTFail("Manual location must be preserved") }
+        let reloaded = AppStore(environment: testEnv.environment)
+        XCTAssertEqual(reloaded.favoriteCities.count, 1)
+    }
+
+    func testFailedCityLocalizationPreservesSavedCities() async {
+        let testEnv = TestEnvironmentFactory.make()
+        let city = City(id: "legacy", name: "München", countryCode: "DE", coordinates: Coordinates(latitude: 48.137, longitude: 11.575), timeZoneIdentifier: "Europe/Berlin")
+        testEnv.preferencesStore.setValue([city], for: "prayerTimes.favoriteCities")
+        testEnv.locationManager.stubbedError = LocationError.reverseGeocodingFailed
+        let store = AppStore(environment: testEnv.environment)
+        await store.refreshCityNames()?.value
+        XCTAssertEqual(store.favoriteCities, [city])
+    }
+
+    func testCachedCityNamesSupportEveryAppLanguageAndSurvivePersistence() throws {
+        let names = ["en": "Munich", "ru": "Мюнхен", "az": "Münhen", "ar": "ميونخ"]
+        let city = City(id: "DE|Bavaria|Munich", name: "Munich", countryCode: "DE", coordinates: Coordinates(latitude: 48.137, longitude: 11.575), timeZoneIdentifier: "Europe/Berlin", canonicalPlaceID: "DE|Bavaria|Munich", localizedNames: names)
+        let decoded = try JSONDecoder().decode(City.self, from: JSONEncoder().encode(city))
+        for (language, expected) in names {
+            XCTAssertEqual(decoded.displayName(for: Locale(identifier: language)), expected)
+            XCTAssertEqual(decoded.lookupName, "Munich")
+        }
+        let legacy = City(id: "legacy", name: "München", countryCode: "DE", coordinates: Coordinates(latitude: 48.14, longitude: 11.58), timeZoneIdentifier: "Europe/Berlin")
+        let relabeled = legacy.applyingLabels(from: decoded)
+        XCTAssertEqual(relabeled.coordinates, legacy.coordinates)
+        XCTAssertEqual(relabeled.timeZoneIdentifier, legacy.timeZoneIdentifier)
+        XCTAssertEqual(relabeled.canonicalPlaceID, decoded.canonicalPlaceID)
+        let legacyJSON = "{\"id\":\"legacy\",\"name\":\"Munich\",\"countryCode\":\"DE\",\"coordinates\":{\"latitude\":48.137,\"longitude\":11.575},\"timeZoneIdentifier\":\"Europe/Berlin\"}"
+        XCTAssertNil(try JSONDecoder().decode(City.self, from: Data(legacyJSON.utf8)).canonicalPlaceID)
+    }
+
+    func testCityRemovedDuringLocalizationIsNotRestored() async {
+        let testEnv = TestEnvironmentFactory.make()
+        let city = City(id: "legacy", name: "München", countryCode: "DE", coordinates: Coordinates(latitude: 48.137, longitude: 11.575), timeZoneIdentifier: "Europe/Berlin")
+        testEnv.preferencesStore.setValue([city], for: "prayerTimes.favoriteCities")
+        let store = AppStore(environment: testEnv.environment)
+        testEnv.locationManager.localize = { value, _ in
+            store.send(.favoriteCityToggled(value))
+            return value
+        }
+        await store.refreshCityNames()?.value
+        XCTAssertTrue(store.favoriteCities.isEmpty)
+        testEnv.locationManager.localize = nil
+    }
+
     func testAppearanceModeChangedUpdatesStateImmediately() {
         let testEnv = TestEnvironmentFactory.make()
         let store = AppStore(environment: testEnv.environment)
@@ -250,4 +345,45 @@ final class AppStoreTests: XCTestCase {
         XCTAssertNil(WidgetFileStore(directory: directory).read("dailyAyah", as: WidgetAyahSnapshot.self))
         XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
     }
+    func testScreenScheduleMatchesPrayerAndSunriseRemindersAndWidgetAcrossTimezones() async throws {
+        let env = TestEnvironmentFactory.make()
+        let app = AppStore(environment: env.environment)
+        let city = City(id: "KI-kiritimati", name: "Kiritimati", countryCode: "KI",
+            coordinates: Coordinates(latitude: 1.87, longitude: -157.4), timeZoneIdentifier: "Pacific/Kiritimati")
+        var preference = PrayerNotificationPreference.allEnabled
+        preference.isSunriseEnabled = true
+        env.preferencesStore.setValue(preference, for: SettingsStore.prayerNotificationKey)
+        app.send(.locationSourceModeChanged(.manual(country: Country(code: "KI"), city: city)))
+        app.send(.notificationAuthorizationStatusChanged(.authorized))
+        try? await Task.sleep(for: .milliseconds(150))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: city.timeZoneIdentifier)!
+        let tomorrow = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: Date())))
+        let repository = PrayerTimesRepository(service: PrayerTimesService(apiClient: env.apiClient), cacheStore: env.cacheStore)
+        var screen: PrayerTimes?
+        for await result in repository.prayerTimes(dateComponents: calendar.dateComponents([.year, .month, .day], from: tomorrow),
+            coordinates: city.coordinates, calculationMethod: app.state.calculationMethod,
+            madhab: app.state.madhab, adjustment: app.state.prayerAdjustment, city: city,
+            timeZoneIdentifier: city.timeZoneIdentifier) { screen = result.prayerTimes }
+        let schedule = try XCTUnwrap(screen)
+        for prayer in schedule.times {
+            let id = PrayerNotificationScheduler.identifier(for: prayer.name, date: tomorrow, timeZone: calendar.timeZone)
+            let request = try XCTUnwrap(env.notificationManager.scheduledRequests[id])
+            let date = try XCTUnwrap(calendar.date(from: request.dateComponents))
+            XCTAssertEqual(Int(date.timeIntervalSince1970 / 60), Int(prayer.date.timeIntervalSince1970 / 60))
+            XCTAssertEqual(request.dateComponents.timeZone, calendar.timeZone)
+        }
+        let sunriseID = PrayerNotificationScheduler.sunriseIdentifier(for: tomorrow, timeZone: calendar.timeZone)
+        let sunrise = try XCTUnwrap(env.notificationManager.scheduledRequests[sunriseID])
+        XCTAssertEqual(Int(try XCTUnwrap(calendar.date(from: sunrise.dateComponents)).timeIntervalSince1970 / 60),
+                       Int(try XCTUnwrap(schedule.sunrise).timeIntervalSince1970 / 60))
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let files = WidgetFileStore(directory: directory)
+        AppWidgetPublisher(store: files, reload: { _ in }).publishPrayers(state: app.state)
+        let widget = try XCTUnwrap(files.read("prayers", as: WidgetPrayerSnapshot.self))
+        XCTAssertEqual(widget.prayers(on: tomorrow).map(\.date), schedule.times.map(\.date))
+        XCTAssertTrue(env.apiClient.requestedEndpoints.isEmpty)
+    }
+
 }

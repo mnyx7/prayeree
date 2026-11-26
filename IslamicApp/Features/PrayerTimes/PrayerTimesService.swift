@@ -177,9 +177,18 @@ enum MinberPrayerTimetable {
         let aliases = ["baku": "baki", "ganja": "gence", "gandzha": "gence", "nakhchivan": "naxcivan",
                        "lankaran": "lenkeran", "shaki": "seki", "sheki": "seki", "shamakhi": "samaxi",
                        "khachmaz": "xacmaz", "khankendi": "xankendi", "sumgait": "sumqayit", "shusha": "susa"]
-        let name = normalized(city.name)
-        let target = aliases[name] ?? name
-        return directory.Cities.first { normalized($0.name) == target || normalized($0.city) == target }?.city
+        // Metadata migrations can retain a valid city name while the canonical
+        // geocoder label names a district. Match either exact label, retaining
+        // the country and distance checks above; never default to another city.
+        let names = [city.lookupName, city.name] + Array((city.localizedNames ?? [:]).values)
+        for name in names {
+            let normalizedName = normalized(name)
+            let target = aliases[normalizedName] ?? normalizedName
+            if let entry = directory.Cities.first(where: { normalized($0.name) == target || normalized($0.city) == target }) {
+                return entry.city
+            }
+        }
+        return nil
     }
     static func fetch(apiClient: any APIClientProtocol, cache: MinberTimetableCache,
                       dateComponents: DateComponents, coordinates: Coordinates, city: City?,

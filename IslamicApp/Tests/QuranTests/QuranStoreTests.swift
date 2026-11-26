@@ -220,4 +220,51 @@ final class QuranStoreTests: XCTestCase {
         XCTAssertTrue(store.state.readerRequestSavesProgress)
         XCTAssertTrue(env.apiClient.requestedEndpoints.isEmpty)
     }
+
+    func testLanguageChangeReloadsMetadataAndContentWithoutChangingTranslation() async {
+        let env = TestEnvironmentFactory.make()
+        installStandardHandler(on: env.apiClient)
+        let store = makeStore(testEnv: env)
+        store.send(.screenAppeared)
+        try? await Task.sleep(for: .milliseconds(100))
+        let surah = store.state.surahs[0]
+        store.send(.surahSelected(surah))
+        try? await Task.sleep(for: .milliseconds(50))
+        let translation = store.state.selectedTranslation
+        let count = env.apiClient.requestedEndpoints.count
+        store.send(.languageChanged("ar"))
+        try? await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(store.languageCode, "ar")
+        XCTAssertEqual(store.state.selectedTranslation, translation)
+        let requests = Array(env.apiClient.requestedEndpoints.dropFirst(count))
+        XCTAssertFalse(requests.isEmpty)
+        for endpoint in requests where !(endpoint is QuranTranslationsEndpoint) {
+            XCTAssertEqual(endpoint.queryItems.first(where: { $0.name == "language" })?.value, "ar")
+        }
+        XCTAssertFalse(store.state.surahs.isEmpty)
+        XCTAssertFalse(store.state.availableAyahs.isEmpty)
+        let reader = store.makeReaderStore(for: surah)
+        let readerStart = env.apiClient.requestedEndpoints.count
+        reader.send(.screenAppeared)
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(env.apiClient.requestedEndpoints.dropFirst(readerStart).first?.queryItems.first(where: { $0.name == "language" })?.value, "ar")
+        reader.send(.languageChanged("az"))
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(env.apiClient.requestedEndpoints.last?.queryItems.first(where: { $0.name == "language" })?.value, "az")
+    }
+
+    func testDefaultContentLanguageUsesSavedAppPreference() {
+        let key = LocalizationManager.languagePreferenceKey
+        let previous = UserDefaults.standard.object(forKey: key)
+        defer {
+            if let previous { UserDefaults.standard.set(previous, forKey: key) }
+            else { UserDefaults.standard.removeObject(forKey: key) }
+        }
+        UserDefaults.standard.set("ru", forKey: key)
+        let env = TestEnvironmentFactory.make()
+        let store = QuranStore(repository: QuranRepository(service: QuranService(apiClient: env.apiClient),
+            cacheStore: env.cacheStore), preferencesStore: env.preferencesStore)
+        XCTAssertEqual(store.languageCode, "ru")
+    }
+
 }

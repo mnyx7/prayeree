@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct QuranReaderView: View {
+    @Environment(\.locale) private var locale
     @State private var store: QuranReaderStore
 
     init(store: QuranReaderStore) {
@@ -51,6 +52,9 @@ struct QuranReaderView: View {
             }
         }
         .task { store.send(.screenAppeared) }
+        .onChange(of: locale.identifier, initial: true) { _, _ in
+            store.send(.languageChanged(locale.language.languageCode?.identifier ?? "en"))
+        }
     }
 
     private enum ContentKind {

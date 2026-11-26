@@ -13,7 +13,14 @@ enum LocalizationManager {
     /// An empty preference follows the language selected by iOS for this app.
     static var locale: Locale {
         let code = UserDefaults.standard.string(forKey: languagePreferenceKey) ?? ""
-        return ["en", "ar", "ru", "az"].contains(code) ? Locale(identifier: code) : .current
+        let supported = ["en", "ar", "ru", "az"]
+        if supported.contains(code) { return Locale(identifier: code) }
+        // Follow iOS's language choice for this app, which may differ from the
+        // device's region or an unsupported system language.
+        let appLanguage = Bundle.main.preferredLocalizations
+            .compactMap { Locale(identifier: $0).language.languageCode?.identifier }
+            .first(where: { supported.contains($0) }) ?? "en"
+        return Locale(identifier: appLanguage)
     }
 
     /// Whether the current app language reads right-to-left — drives layout
@@ -28,7 +35,7 @@ enum LocalizationManager {
     /// display isn't screen-reader-friendly ("zero one colon two four"), so
     /// this powers `.accessibilityLabel` instead of the visible Text.
     ///
-    /// `String(localized:defaultValue:)` resolves the interpolated `minutes`
+    /// `LocalizedStringResource` resolves the interpolated `minutes`
     /// argument against the String Catalog's plural variation for this key
     /// using the current locale's ICU plural rules — this is what makes
     /// Arabic's richer plural categories (zero/one/two/few/many/other) work
@@ -36,11 +43,11 @@ enum LocalizationManager {
     /// would produce wrong grammar for Arabic's 2/3–10/11+ forms.
     static func countdownAccessibilityLabel(prayerName: String, remainingSeconds: TimeInterval) -> String {
         let minutes = max(0, Int(remainingSeconds) / 60)
-        return String(
-            localized: "prayer_times.countdown_accessibility_format",
+        return String(localized: LocalizedStringResource(
+            "prayer_times.countdown_accessibility_format",
             defaultValue: "Next prayer: \(prayerName) in \(minutes) minutes",
             table: "Localizable",
             locale: locale
-        )
+        ))
     }
 }

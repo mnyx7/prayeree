@@ -23,7 +23,7 @@ struct FavoriteCityChips: View {
                     Button { onSelect(city) } label: {
                         HStack(spacing: 6) {
                             if isSelected { Image(systemName: "checkmark") }
-                            Text(city.name)
+                            Text(city.displayName)
                         }
                         .font(.subheadline.weight(isSelected ? .semibold : .regular))
                         .padding(.horizontal, 14).padding(.vertical, 9)

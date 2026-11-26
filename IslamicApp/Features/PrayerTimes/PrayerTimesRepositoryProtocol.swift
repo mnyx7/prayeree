@@ -19,6 +19,11 @@ struct PrayerTimesRepositoryResult: Sendable {
 }
 
 protocol PrayerTimesRepositoryProtocol: Sendable {
+    /// Read published Minber times without contacting the provider.
+    func savedMinberPrayerTimes(dateComponents: DateComponents, coordinates: Coordinates,
+                               madhab: MadhabOption, adjustment: PrayerAdjustment,
+                               city: City?) async -> PrayerTimes?
+
     /// Yields up to twice: once immediately with cached data (if any), then
     /// again once the network attempt resolves — matching the cache-first,
     /// network-refresh strategy from the architecture contract.

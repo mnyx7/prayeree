@@ -27,7 +27,38 @@ final class SettingsStoreTests: XCTestCase {
 
         for preference in ["", "unsupported"] {
             UserDefaults.standard.set(preference, forKey: key)
-            XCTAssertEqual(LocalizationManager.locale, Locale.current)
+            // The app's supported iOS language can differ from the device region.
+            XCTAssertEqual(LocalizationManager.locale.identifier, Bundle.main.preferredLocalizations.first ?? "en")
+        }
+    }
+
+    func testCatalogLookupUsesEverySupportedLanguage() {
+        let key = LocalizationManager.languagePreferenceKey
+        let original = UserDefaults.standard.object(forKey: key)
+        defer {
+            if let original { UserDefaults.standard.set(original, forKey: key) }
+            else { UserDefaults.standard.removeObject(forKey: key) }
+        }
+
+        let samples = [
+            ("en", "Settings", "Search Quran", "# Contact and support"),
+            ("ar", "الإعدادات", "البحث في القرآن", "# التواصل والدعم"),
+            ("ru", "Настройки", "Поиск по Корану", "# Контакты и поддержка"),
+            ("az", "Parametrlər", "Quranda axtarış", "# Əlaqə və dəstək")
+        ]
+        for (language, settings, search, supportHeading) in samples {
+            UserDefaults.standard.set(language, forKey: key)
+            XCTAssertEqual(String(localized: LocalizedKey.Settings.tabTitle), settings, language)
+            XCTAssertEqual(String(localized: LocalizedStringResource("Search Quran", locale: LocalizationManager.locale)), search, language)
+            XCTAssertEqual(String(localized: LocalizedKey.Settings.aboutUsAppName), "Islamic Companion", language)
+            let support = String(localized: LocalizedStringResource("settings.support_body", locale: LocalizationManager.locale))
+            XCTAssertTrue(support.hasPrefix(supportHeading), language)
+            XCTAssertTrue(support.contains("Islamic Companion"), language)
+            let countdown = LocalizationManager.countdownAccessibilityLabel(prayerName: "Fajr", remainingSeconds: 120)
+            let countdownPrefix = ["en": "Next prayer:", "ar": "الصلاة القادمة:", "ru": "Следующий намаз:", "az": "Növbəti namaz:"]
+            XCTAssertTrue(countdown.hasPrefix(countdownPrefix[language]!), language)
+            let errorView = AppErrorState(message: "", onRetry: {})
+            XCTAssertEqual(errorView.retryTitle, String(localized: LocalizedKey.Common.tryAgain), language)
         }
     }
 

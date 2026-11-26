@@ -1,6 +1,69 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "prayer_times.minber_load_failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minber couldn’t provide timetable data to the app. Try again later, or view the timetable on Minber’s website."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على منبر توفير بيانات أوقات الصلاة للتطبيق. حاول لاحقًا أو اعرض الجدول على موقع منبر."
+          }
+        }
+      }
+    },
+    "prayer_times.view_minber_timetable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Minber timetable"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض جدول منبر"
+          }
+        }
+      }
+    },
+    "prayer_times.manual_adjustments_notice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manual adjustments are on. Times and notifications follow your adjustments."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التعديلات اليدوية مفعّلة. تتبع الأوقات والإشعارات تعديلاتك."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ручные корректировки включены. Время и уведомления учитывают ваши корректировки."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əl ilə düzəlişlər aktivdir. Vaxtlar və bildirişlər düzəlişlərinizə uyğunlaşdırılır."
+          }
+        }
+      }
+    },
     "settings.sunrise_about" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -277,6 +340,18 @@
             "state" : "translated",
             "value" : "--°"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "--°"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "--°"
+          }
         }
       }
     },
@@ -291,6 +366,18 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@"
@@ -313,6 +400,18 @@
             "state" : "translated",
             "value" : "%@."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@."
+          }
         }
       }
     },
@@ -328,11 +427,17 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@. %2$@"
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@"
+          }
+        },
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@. %2$@"
@@ -351,6 +456,18 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@°"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@°"
+          }
+        },
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@°"
@@ -1272,6 +1389,18 @@
             "state" : "translated",
             "value" : "Не удалось загрузить эту суру. Проверьте подключение и попробуйте ещё раз."
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر تحميل هذه السورة. تحقق من اتصالك وحاول مجددًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t load this surah. Check your connection and try again."
+          }
         }
       }
     },
@@ -1289,6 +1418,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Текущая сура"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السورة الحالية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current surah"
           }
         }
       }
@@ -1308,6 +1449,18 @@
             "state" : "translated",
             "value" : "Раньше"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبكر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier"
+          }
         }
       }
     },
@@ -1325,6 +1478,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Введите от 0 до 60 минут. Введите 0, чтобы убрать корректировку."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل من 0 إلى 60 دقيقة. استخدم 0 لإزالة التعديل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter 0–60 minutes. Use 0 to remove the adjustment."
           }
         }
       }
@@ -1344,6 +1509,18 @@
             "state" : "translated",
             "value" : "Введите число от 0 до 60."
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل عددًا من 0 إلى 60."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a number from 0 to 60."
+          }
         }
       }
     },
@@ -1361,6 +1538,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Найдите суру по названию или номеру, перейдите к 2:255 или выполните поиск по арабскому тексту и переводу выбранной суры."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث عن سورة بالاسم أو الرقم، أو انتقل إلى 2:255، أو ابحث في النص العربي والترجمة في السورة المحددة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find a surah by name or number, jump to 2:255, or search Arabic and translation text in the selected surah."
           }
         }
       }
@@ -1758,6 +1947,18 @@
             "state" : "translated",
             "value" : "Позже"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاحقًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
         }
       }
     },
@@ -1775,6 +1976,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Минуты"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدقائق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutes"
           }
         }
       }
@@ -1794,6 +2007,18 @@
             "state" : "translated",
             "value" : "На минуту раньше"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبكر بدقيقة واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One minute earlier"
+          }
         }
       }
     },
@@ -1811,6 +2036,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На минуту позже"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاحقًا بدقيقة واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One minute later"
           }
         }
       }
@@ -5605,6 +5842,18 @@
             "state" : "translated",
             "value" : "Нажмите на число, чтобы ввести минуты, или используйте минус и плюс для изменения на одну минуту. Можно сдвинуть время на 60 минут раньше или позже."
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على الرقم لإدخال الدقائق، أو استخدم زرّي الناقص والزائد للتغيير بدقيقة واحدة. يمكنك تقديم الوقت أو تأخيره حتى 60 دقيقة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a number to enter minutes, or use minus and plus for one-minute changes. Adjust up to 60 minutes earlier or later."
+          }
         }
       }
     },
@@ -5623,6 +5872,18 @@
             "state" : "translated",
             "value" : "Нажмите, чтобы ввести минуты"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط لإدخال الدقائق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to enter minutes"
+          }
         }
       }
     },
@@ -5640,6 +5901,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сведения о переводчиках указаны рядом с текстом Корана. Права на тексты и переводы принадлежат их правообладателям."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر أسماء المترجمين مع محتوى القرآن. النصوص والترجمات مملوكة لأصحاب الحقوق المعنيين."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation credits appear with Quran content. Text and translations belong to their respective rights holders."
           }
         }
       }
@@ -5688,6 +5961,18 @@
             "state" : "translated",
             "value" : "Ваше место чтения сохранено"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حفظ موضع قراءتك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your reading place is preserved"
+          }
         }
       }
     },
@@ -5702,6 +5987,18 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+          }
+        },
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
@@ -5763,6 +6060,855 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iOS parametrlərinə uyğun"
+          }
+        }
+      }
+    },
+    "Search Quran" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Quran"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في القرآن"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск по Корану"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quranda axtarış"
+          }
+        }
+      }
+    },
+    "Continue reading from here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue reading from here"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة القراءة من هنا"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить чтение отсюда"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buradan oxumağa davam et"
+          }
+        }
+      }
+    },
+    "Quran data provided by Quran.Foundation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quran data provided by Quran.Foundation."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيانات القرآن مقدمة من Quran.Foundation."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные Корана предоставлены Quran.Foundation."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quran məlumatları Quran.Foundation tərəfindən təqdim olunur."
+          }
+        }
+      }
+    },
+    "Translation: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation: %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترجمة: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевод: %@"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tərcümə: %@"
+          }
+        }
+      }
+    },
+    "Search text in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search text in"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في نص"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Искать текст в"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mətndə axtar"
+          }
+        }
+      }
+    },
+    "Go to ayah" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to ayah"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال إلى الآية"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к аяту"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayəyə keç"
+          }
+        }
+      }
+    },
+    "Browse surahs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browse surahs"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفح السور"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обзор сур"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surələrə bax"
+          }
+        }
+      }
+    },
+    "Surahs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surahs"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السور"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суры"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surələr"
+          }
+        }
+      }
+    },
+    "Loading surah…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading surah…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل السورة…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка суры…"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surə yüklənir…"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حاول مجددًا"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробовать ещё раз"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yenidən cəhd et"
+          }
+        }
+      }
+    },
+    "Ayahs · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayahs · %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الآيات · %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аяты · %@"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayələr · %@"
+          }
+        }
+      }
+    },
+    "Surah, ayah, or words" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surah, ayah, or words"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سورة أو آية أو كلمات"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сура, аят или слова"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surə, ayə və ya sözlər"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazırdır"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ləğv et"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yadda saxla"
+          }
+        }
+      }
+    },
+    "Direction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direction"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتجاه"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Направление"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstiqamət"
+          }
+        }
+      }
+    },
+    "Privacy Policy Website" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy Website"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقع سياسة الخصوصية"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности на сайте"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məxfilik siyasəti saytı"
+          }
+        }
+      }
+    },
+    "Support Website" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support Website"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقع الدعم"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайт поддержки"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dəstək saytı"
+          }
+        }
+      }
+    },
+    "Email Support" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email Support"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التواصل مع الدعم بالبريد الإلكتروني"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написать в поддержку"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dəstəyə e-poçt göndər"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سياسة الخصوصية"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məxfilik siyasəti"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدعم"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддержка"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dəstək"
+          }
+        }
+      }
+    },
+    "settings.privacy_policy_body" : {
+      "extractionState" : "manual",
+      "comment" : "Complete in-app document. Preserve brand names, links, and policy meaning.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Islamic Companion — Privacy Policy\n\n**Last updated:** 17 November 2026\n\n**Developer:** Minaya ([mnyx7](https://github.com/mnyx7))\n\n## 1. Scope\n\nThis document explains the current data flows in Islamic Companion (`prayeree`), an iOS application providing prayer times, Qibla direction, and Quran reading. It distinguishes information kept on your device from information sent to external providers to deliver requested features.\n\nThe current app has no developer-operated account, login, advertising, analytics, payment, or cloud-sync service. The app does not intentionally transmit reading progress or favorite verse references to the developer. External services still receive the information necessary to answer API requests, including ordinary connection information.\n\n## 2. Information and purposes\n\n| Information | Purpose | Where it is processed/stored |\n| --- | --- | --- |\n| Current coordinates, if you allow location access | Automatic prayer location and Qibla bearing | Coordinates are used on-device, may be stored as the last resolved location, are sent to AlAdhan when that source is used for prayer/sunrise requests, and can be sent to Apple for reverse geocoding |\n| Manually selected cities, favorites, and recent cities | Prayer location and quick switching | Stored on-device; AlAdhan receives selected coordinates for its prayer/sunrise requests. With QMİ/Minber selected, Minber receives a timetable city slug, year, and month instead |\n| City search text | Find a city or country/city combination | Sent to Apple's geocoding service; query/results can remain temporarily in app memory |\n| Compass heading and accuracy | Show the direction toward the Kaaba | Used on-device; no app code sends heading data to the developer or content providers |\n| Surah/ayah references, translation choice, and language | Retrieve Quran content | Sent in requests to Quran.com / Quran Foundation; the provider also receives ordinary request/connection information such as IP address |\n| Reading position and Quran favorite references | Continue reading and reopen saved surahs/ayahs | Stored on-device with surah display metadata; not intentionally uploaded by this app |\n| Reading size/mode, appearance, calculation method, madhab, and adjustments | Apply your preferences | Stored on-device; calculation settings are included in relevant AlAdhan requests |\n| Notification preferences and scheduled reminders | Prayer, optional sunrise, and daily Quran reminders | Stored on-device and scheduled with Apple's local notification system |\n| Copied or shared verse text | Your explicit copy/share action | Written to the system clipboard or passed to the destination you choose |\n\nManually selecting a city avoids using GPS for that selection, but city search still requires Apple geocoding, and AlAdhan requests still send the selected city's coordinates. If you select the optional QMİ/Minber timetable instead, Minber receives only the timetable city slug, year, and month; coordinates, madhab, and minute adjustments are not sent to Minber.\n\n## 3. External services\n\nThe current build contacts these services directly from your device:\n\n- **AlAdhan:** receives prayer location, requested date, calculation method, madhab, and minute adjustments for prayer times and sunrise. See [AlAdhan's credits and terms](https://aladhan.com/credits-and-terms).\n- **Minber.az (optional QMİ timetable):** receives a request for its city directory and the selected timetable city slug, year, and month for prayer times and sunrise, plus ordinary connection information such as IP address. GPS coordinates, madhab, manual adjustments, and notification preferences are not sent to Minber. Monthly responses are reused briefly in memory; daily prayer times use the existing on-device prayer cache. See [Minber prayer times](https://namaz.minber.az/).\n- **Quran.com / Quran Foundation:** receives requested content references and translation/language parameters. See [Quran.com's privacy policy](https://quran.com/privacy) and [Quran Foundation's developer terms](https://api-docs.quran.com/legal/developer-terms/).\n- **Apple:** provides location authorization, geocoding, local notifications, and operating-system services. See [Apple's privacy information](https://www.apple.com/legal/privacy/).\n\nThese providers may process IP addresses, server logs, and other information under their own policies. The developer does not control their retention periods. The final App Store privacy disclosures must account for the actual practices of all applicable service providers.\n\nAdhan Swift calculates prayer times on-device; the calculation library does not require a remote request. The current networking client uses an ephemeral URLSession with persistent URLCache disabled. This does not prevent providers from retaining their own request logs.\n\n## 4. Local storage, retention, and deletion\n\nPreferences, selected locations, saved cities, reading progress, and Quran favorite references are stored in the app's local UserDefaults. Fetched prayer times and available sunrise times are cached as JSON files in the app's Application Support directory. Quran responses are fetched online and are not saved as an offline content cache. The daily ayah widget stores a verse reference, without Arabic or translation text. Shared widget files are excluded from backup. These local files/settings may be included in backups according to your device and Apple's backup settings; the app does not implement its own iCloud synchronization.\n\nCurrent local preferences and saved references remain until you change/remove them or remove the app. Favorite entries can be removed through the app's star/edit controls. Removing the app removes its local app container, subject to Apple's offloading, backup, and restore behavior; offloading an app is different from deleting it.\n\nQuran content from older builds is removed from the file cache on initialization. Legacy daily ayah widget text is discarded when read. Offline Quran reading requires a future approved Content Sync integration; regular API responses are used only for online display.\n\nReading-position and favorite saves contain references and display metadata rather than additional copies of the Arabic verse or translation text. Verse and translation text are not persisted in the fetched-content cache.\n\n## 5. Notifications\n\nNotifications are local notifications scheduled on the device through Apple's UserNotifications framework. This implementation does not register for remote push notifications or send a push device token to a developer server.\n\nYou can allow or disable notifications in iOS Settings and change reminder preferences in the app. Prayer reminders and the optional sunrise reminder cover a rolling seven-day window refreshed when the app becomes active or relevant settings change. Sunrise reminders are off by default and can be enabled independently in Settings; previous preferences retain their existing prayer settings when upgrading. Sunrise uses the selected source or local calculation and the prayer location’s timezone. If a sunrise time is unavailable or already past, no sunrise reminder is scheduled for that date. Sunrise does not change the five-prayer countdown. Turning its toggle off cancels pending sunrise reminders. The selected notification sound and iOS authorization apply to both prayer and sunrise alerts. No notification preference is sent to a content provider. The daily Quran reminder repeats at 08:00 local time. Permission settings, Focus, system notification configuration, and device state can affect delivery and sound.\n\n## Home Screen widgets\n\nIf you add widgets, the app and its WidgetKit extension share local display snapshots through an App Group. These include prayer times with a city label/timezone, the daily ayah reference, selected translation/language settings, and the last-read surah/ayah reference. The daily widget is reference-only until permissions are confirmed; it does not display or persist Arabic or translation text. iOS manages rendered widget snapshots. The widget prayer snapshot does not contain GPS coordinates, and the reading snapshot does not contain verse text.\n\nThe extension can request chapter metadata from Quran.com / Quran Foundation to select today's ayah reference, without requesting verse text. For this widget metadata lookup, the provider receives the requested metadata/language parameters and connection information. Opening the online reader can then request verse/translation content as described above. Widget refresh timing is controlled by iOS. The extension does not request GPS or use a developer-operated widget server.\n\nShared snapshot files are excluded from backup and protected until the first device unlock after restart. A widget may visibly reveal content or a reading reference to someone who can view your Home Screen; you can remove the widget through iOS controls. The Continue Reading widget is marked privacy-sensitive, subject to system behavior.\n\n## 6. Copying, sharing, and support\n\nCopying an ayah writes text to the system clipboard. Clipboard availability on your other devices can depend on Apple's Universal Clipboard settings. Sharing passes the selected text to the app/service you choose, which then handles it under its own privacy terms.\n\nThe app does not automatically send diagnostic reports to the developer. Information you choose to include in a support request is handled by the channel you use, such as GitHub Issues. Public issue content can be visible to other people; email minaya.yagubova@icloud.com for private support or privacy requests.\n\n## 7. Your choices\n\n- Decline or revoke location permission in iOS Settings and use a manually selected prayer city. Live Qibla functionality requires location access.\n- Disable notification permission or individual reminder preferences.\n- Remove favorite cities, surahs, and ayahs through their controls.\n- Choose whether to copy/share content or submit a support request.\n- Delete the app to remove its local app container, subject to Apple's backup/restore behavior.\n\nThe app has no server-side account to delete. Requests about information retained by external providers should also be directed to those providers.\n\n## 8. Security and international processing\n\nAPI requests use HTTPS. Access to local app storage is subject to iOS sandboxing and platform security. No transmission or storage system can be guaranteed completely secure.\n\nRequests to third-party services may be processed in countries different from your own. The developer has not independently established every provider's hosting locations or legal transfer arrangements; these must be reviewed as appropriate before a public release.\n\n## 9. Children\n\nThe current application does not provide child accounts, age profiling, advertising, or an intentional mechanism for collecting children's personal information. This does not declare the app to be part of Apple's Kids Category. The developer must choose the appropriate App Store audience/age rating and review any additional obligations before targeting children.\n\n## 10. Changes and contact\n\nThis policy will be updated when the app's data flows, providers, retention, or features change. The date above identifies the latest revision.\n\nContact Minaya at [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com) for support and privacy requests. See [CONTACT.md](CONTACT.md) for reporting guidance. Do not send sensitive information in a public issue.\n"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Islamic Companion — سياسة الخصوصية\n\n**آخر تحديث:** 17 نوفمبر 2026\n\n**المطوّرة:** Minaya ([mnyx7](https://github.com/mnyx7))\n\n## 1. النطاق\n\nيوضح هذا المستند تدفقات البيانات الحالية في Islamic Companion (`prayeree`)، وهو تطبيق iOS يوفّر مواقيت الصلاة واتجاه القبلة وقراءة القرآن. ويميّز بين المعلومات المحفوظة على جهازك والمعلومات المرسلة إلى مزوّدي خدمات خارجيين لتوفير الميزات المطلوبة.\n\nلا يتضمن التطبيق الحالي حسابات أو تسجيل دخول أو إعلانات أو تحليلات أو مدفوعات أو خدمة مزامنة سحابية يديرها المطوّر. ولا يرسل التطبيق عمدًا تقدم القراءة أو مراجع الآيات المفضلة إلى المطوّر. ومع ذلك، تتلقى الخدمات الخارجية المعلومات اللازمة للرد على طلبات API، بما فيها معلومات الاتصال المعتادة.\n\n## 2. المعلومات وأغراض استخدامها\n\n| المعلومات | الغرض | مكان المعالجة والتخزين |\n| --- | --- | --- |\n| الإحداثيات الحالية، إذا سمحت بالوصول إلى الموقع | تحديد موقع الصلاة تلقائيًا واتجاه القبلة | تُستخدم الإحداثيات على الجهاز، وقد تُحفظ بوصفها آخر موقع محدد، وتُرسل إلى AlAdhan عند استخدام هذا المصدر لطلبات الصلاة/الشروق، وقد تُرسل إلى Apple لتحويل الإحداثيات إلى عنوان |\n| المدن المختارة يدويًا والمفضلة والمستخدمة مؤخرًا | موقع الصلاة والتبديل السريع | تُحفظ على الجهاز؛ ويتلقى AlAdhan الإحداثيات المختارة لطلبات الصلاة/الشروق الخاصة به. وعند اختيار QMİ/Minber، يتلقى Minber بدلًا منها معرّف المدينة في الجدول والسنة والشهر |\n| نص البحث عن المدن | العثور على مدينة أو مجموعة بلد/مدينة | يُرسل إلى خدمة الترميز الجغرافي لدى Apple؛ وقد تبقى الطلبات والنتائج مؤقتًا في ذاكرة التطبيق |\n| اتجاه البوصلة ودقتها | عرض الاتجاه نحو الكعبة | تُستخدم على الجهاز؛ ولا يرسل أي كود في التطبيق بيانات الاتجاه إلى المطوّر أو مزوّدي المحتوى |\n| مراجع السور/الآيات واختيار الترجمة واللغة | جلب محتوى القرآن | تُرسل في طلبات إلى Quran.com / Quran Foundation؛ ويتلقى المزوّد أيضًا معلومات الطلب والاتصال المعتادة مثل عنوان IP |\n| موضع القراءة ومراجع القرآن المفضلة | متابعة القراءة وإعادة فتح السور/الآيات المحفوظة | تُحفظ على الجهاز مع بيانات وصفية لعرض السورة؛ ولا يرفعها التطبيق عمدًا |\n| حجم القراءة ووضعها والمظهر وطريقة الحساب والمذهب والتعديلات | تطبيق تفضيلاتك | تُحفظ على الجهاز؛ وتُضمّن إعدادات الحساب في طلبات AlAdhan ذات الصلة |\n| تفضيلات الإشعارات والتذكيرات المجدولة | تذكيرات الصلاة والشروق الاختيارية والقرآن اليومية | تُحفظ على الجهاز وتُجدول عبر نظام الإشعارات المحلية لدى Apple |\n| نص الآية المنسوخ أو المشارَك | إجراء النسخ أو المشاركة الذي تختاره صراحةً | يُكتب في حافظة النظام أو يُمرر إلى الوجهة التي تختارها |\n\nاختيار مدينة يدويًا يتجنب استخدام GPS لهذا الاختيار، لكن البحث عن المدن ما زال يتطلب خدمة الترميز الجغرافي لدى Apple، وطلبات AlAdhan ما زالت ترسل إحداثيات المدينة المختارة. وإذا اخترت جدول QMİ/Minber الاختياري بدلًا من ذلك، يتلقى Minber معرّف المدينة في الجدول والسنة والشهر فقط؛ ولا تُرسل إليه الإحداثيات أو المذهب أو التعديلات بالدقائق.\n\n## 3. الخدمات الخارجية\n\nيتصل الإصدار الحالي بهذه الخدمات مباشرةً من جهازك:\n\n- **AlAdhan:** يتلقى موقع الصلاة والتاريخ المطلوب وطريقة الحساب والمذهب والتعديلات بالدقائق لمواقيت الصلاة والشروق. راجع [معلومات النسب والشروط لدى AlAdhan](https://aladhan.com/credits-and-terms).\n- **Minber.az (جدول QMİ الاختياري):** يتلقى طلب دليل المدن ومعرّف المدينة المختارة في الجدول والسنة والشهر لمواقيت الصلاة والشروق، إضافةً إلى معلومات الاتصال المعتادة مثل عنوان IP. ولا تُرسل إلى Minber إحداثيات GPS أو المذهب أو التعديلات اليدوية أو تفضيلات الإشعارات. تُعاد الاستفادة من الردود الشهرية لفترة قصيرة في الذاكرة؛ وتستخدم المواقيت اليومية ذاكرة الصلاة المؤقتة الموجودة على الجهاز. راجع [مواقيت Minber](https://namaz.minber.az/).\n- **Quran.com / Quran Foundation:** يتلقى مراجع المحتوى المطلوب ومعلمات الترجمة واللغة. راجع [سياسة خصوصية Quran.com](https://quran.com/privacy) و[شروط المطوّرين لدى Quran Foundation](https://api-docs.quran.com/legal/developer-terms/).\n- **Apple:** توفّر أذونات الموقع والترميز الجغرافي والإشعارات المحلية وخدمات نظام التشغيل. راجع [معلومات الخصوصية لدى Apple](https://www.apple.com/legal/privacy/).\n\nقد يعالج هؤلاء المزوّدون عناوين IP وسجلات الخوادم ومعلومات أخرى بموجب سياساتهم. ولا يتحكم المطوّر في مدد احتفاظهم بها. يجب أن تراعي إفصاحات الخصوصية النهائية في App Store الممارسات الفعلية لجميع مزوّدي الخدمات المعنيين.\n\nتحسب مكتبة Adhan Swift مواقيت الصلاة على الجهاز؛ ولا تتطلب مكتبة الحساب طلبًا عن بُعد. يستخدم عميل الشبكة الحالي جلسة URLSession مؤقتة مع تعطيل URLCache الدائم. وهذا لا يمنع المزوّدين من الاحتفاظ بسجلات طلباتهم الخاصة.\n\n## 4. التخزين المحلي والاحتفاظ والحذف\n\nتُحفظ التفضيلات والمواقع المختارة والمدن المحفوظة وتقدم القراءة ومراجع القرآن المفضلة في UserDefaults المحلي للتطبيق. وتُخزّن مواقيت الصلاة والشروق المتاحة التي تم جلبها مؤقتًا كملفات JSON في مجلد Application Support الخاص بالتطبيق. تُجلب ردود القرآن عبر الإنترنت ولا تُحفظ كذاكرة محتوى للقراءة دون اتصال. تحفظ أداة آية اليوم مرجع الآية دون النص العربي أو الترجمة. وتُستبعد ملفات الأدوات المشتركة من النسخ الاحتياطي. وقد تُضمّن هذه الملفات والإعدادات المحلية في النسخ الاحتياطية بحسب جهازك وإعدادات Apple للنسخ الاحتياطي؛ ولا ينفذ التطبيق مزامنة iCloud خاصة به.\n\nتبقى التفضيلات المحلية الحالية والمراجع المحفوظة حتى تغيّرها أو تحذفها أو تحذف التطبيق. ويمكن إزالة العناصر المفضلة باستخدام أزرار النجمة أو التحرير. يؤدي حذف التطبيق إلى إزالة حاويته المحلية، مع مراعاة سلوك Apple في إلغاء تحميل التطبيقات والنسخ الاحتياطي والاستعادة؛ فإلغاء تحميل التطبيق يختلف عن حذفه.\n\nيُزال محتوى القرآن من الإصدارات القديمة من ذاكرة الملفات المؤقتة عند التهيئة. ويُتجاهل نص أداة آية اليوم القديم عند قراءته. تتطلب قراءة القرآن دون اتصال تكامل Content Sync معتمدًا في المستقبل؛ وتُستخدم ردود API العادية للعرض عبر الإنترنت فقط.\n\nتحتوي مواضع القراءة والمفضلة المحفوظة على مراجع وبيانات وصفية للعرض، وليست نسخًا إضافية من النص العربي للآية أو ترجمتها. ولا تُحفظ نصوص الآيات والترجمات في ذاكرة المحتوى المجلوب المؤقتة.\n\n## 5. الإشعارات\n\nالإشعارات محلية، وتُجدول على الجهاز عبر إطار UserNotifications لدى Apple. ولا يسجّل هذا التنفيذ للإشعارات البعيدة أو يرسل رمز جهاز للإشعارات إلى خادم المطوّر.\n\nيمكنك السماح بالإشعارات أو تعطيلها من إعدادات iOS، وتغيير تفضيلات التذكير داخل التطبيق. تغطي تذكيرات الصلاة وتذكير الشروق الاختياري فترة متجددة مدتها سبعة أيام، وتُحدّث عند تنشيط التطبيق أو تغيير الإعدادات ذات الصلة. تذكيرات الشروق معطلة افتراضيًا ويمكن تفعيلها بشكل مستقل في الإعدادات؛ وتحتفظ التفضيلات السابقة بإعدادات الصلاة الموجودة عند الترقية. يستخدم الشروق المصدر المختار أو الحساب المحلي والمنطقة الزمنية لموقع الصلاة. إذا كان وقت الشروق غير متاح أو قد مضى، فلا يُجدول تذكير للشروق في ذلك التاريخ. ولا يغيّر الشروق العد التنازلي للصلوات الخمس. يؤدي تعطيل مفتاحه إلى إلغاء تذكيرات الشروق المعلقة. وينطبق صوت الإشعار المختار وإذن iOS على تنبيهات الصلاة والشروق معًا. ولا يُرسل أي تفضيل للإشعارات إلى مزوّد المحتوى. يتكرر تذكير القرآن اليومي الساعة 08:00 بالتوقيت المحلي. وقد تؤثر الأذونات والتركيز وإعدادات إشعارات النظام وحالة الجهاز في وصول الإشعارات وصوتها.\n\n## أدوات الشاشة الرئيسية\n\nإذا أضفت أدوات، يتشارك التطبيق وامتداد WidgetKit لقطات عرض محلية عبر App Group. وتشمل مواقيت الصلاة مع اسم المدينة والمنطقة الزمنية، ومرجع آية اليوم، وإعدادات الترجمة واللغة المختارة، ومرجع آخر سورة وآية تمت قراءتهما. تقتصر الأداة اليومية على المرجع حتى تأكيد الأذونات؛ ولا تعرض أو تحفظ النص العربي أو الترجمة. يدير iOS لقطات الأدوات المعروضة. ولا تحتوي لقطة الصلاة على إحداثيات GPS، كما لا تحتوي لقطة القراءة على نص الآية.\n\nيمكن للامتداد طلب البيانات الوصفية للسور من Quran.com / Quran Foundation لاختيار مرجع آية اليوم دون طلب نص الآية. وفي طلب البيانات الوصفية هذا، يتلقى المزوّد معلمات البيانات الوصفية واللغة المطلوبة ومعلومات الاتصال. وقد يؤدي فتح القارئ عبر الإنترنت إلى طلب محتوى الآية والترجمة كما ورد أعلاه. يتحكم iOS في توقيت تحديث الأدوات. ولا يطلب الامتداد GPS أو يستخدم خادم أدوات يديره المطوّر.\n\nتُستبعد ملفات اللقطات المشتركة من النسخ الاحتياطي وتكون محمية حتى أول فتح لقفل الجهاز بعد إعادة التشغيل. قد تكشف الأداة محتوى أو مرجع قراءة لمن يستطيع رؤية شاشتك الرئيسية؛ ويمكنك إزالة الأداة عبر عناصر تحكم iOS. وتُعلَّم أداة متابعة القراءة بأنها حساسة للخصوصية، مع مراعاة سلوك النظام.\n\n## 6. النسخ والمشاركة والدعم\n\nيؤدي نسخ آية إلى كتابة النص في حافظة النظام. وقد يعتمد توفر الحافظة على أجهزتك الأخرى على إعدادات الحافظة الشاملة لدى Apple. وتُمرر المشاركة النص المختار إلى التطبيق أو الخدمة التي تختارها، والتي تعالجه بعد ذلك وفق شروط الخصوصية الخاصة بها.\n\nلا يرسل التطبيق تقارير تشخيصية تلقائيًا إلى المطوّر. وتُعالج المعلومات التي تختار إدراجها في طلب دعم عبر القناة التي تستخدمها، مثل GitHub Issues. وقد تكون محتويات البلاغات العامة مرئية للآخرين؛ أرسل بريدًا إلى minaya.yagubova@icloud.com للدعم الخاص أو طلبات الخصوصية.\n\n## 7. خياراتك\n\n- ارفض إذن الموقع أو اسحبه من إعدادات iOS واستخدم مدينة صلاة تختارها يدويًا. تتطلب ميزة القبلة المباشرة الوصول إلى الموقع.\n- عطّل إذن الإشعارات أو تفضيلات التذكير الفردية.\n- أزل المدن والسور والآيات المفضلة من عناصر التحكم المخصصة لها.\n- اختر ما إذا كنت تريد نسخ المحتوى أو مشاركته أو إرسال طلب دعم.\n- احذف التطبيق لإزالة حاويته المحلية، مع مراعاة سلوك Apple في النسخ الاحتياطي والاستعادة.\n\nلا يوجد في التطبيق حساب على الخادم لحذفه. وينبغي أيضًا توجيه الطلبات المتعلقة بالمعلومات المحتفظ بها لدى المزوّدين الخارجيين إلى هؤلاء المزوّدين.\n\n## 8. الأمان والمعالجة الدولية\n\nتستخدم طلبات API بروتوكول HTTPS. ويخضع الوصول إلى تخزين التطبيق المحلي لعزل تطبيقات iOS وأمان المنصة. ولا يمكن ضمان الأمان الكامل لأي نظام نقل أو تخزين.\n\nقد تُعالج الطلبات المرسلة إلى خدمات خارجية في بلدان تختلف عن بلدك. ولم يتحقق المطوّر بصورة مستقلة من مواقع استضافة كل مزوّد أو الترتيبات القانونية لنقل البيانات؛ ويجب مراجعتها بحسب الاقتضاء قبل الإصدار العام.\n\n## 9. الأطفال\n\nلا يوفّر التطبيق الحالي حسابات للأطفال أو تنميطًا حسب العمر أو إعلانات أو آلية متعمدة لجمع المعلومات الشخصية للأطفال. ولا يعني ذلك أن التطبيق يندرج ضمن فئة الأطفال لدى Apple. يجب على المطوّر اختيار جمهور App Store والتصنيف العمري المناسبين ومراجعة أي التزامات إضافية قبل استهداف الأطفال.\n\n## 10. التغييرات والتواصل\n\nستُحدّث هذه السياسة عند تغير تدفقات بيانات التطبيق أو مزوّديه أو مدد الاحتفاظ أو ميزاته. ويشير التاريخ أعلاه إلى آخر مراجعة.\n\nتواصل مع Minaya عبر [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com) للدعم وطلبات الخصوصية. راجع [CONTACT.md](CONTACT.md) لإرشادات تقديم البلاغات. ولا ترسل معلومات حساسة في بلاغ عام."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Islamic Companion — Политика конфиденциальности\n\n**Последнее обновление:** 17 ноября 2026 г.\n\n**Разработчик:** Minaya ([mnyx7](https://github.com/mnyx7))\n\n## 1. Область действия\n\nЭтот документ описывает текущие потоки данных в Islamic Companion (`prayeree`) — приложении для iOS с расписанием намазов, направлением киблы и чтением Корана. Он разграничивает сведения, хранящиеся на устройстве, и сведения, передаваемые внешним поставщикам для работы запрошенных функций.\n\nВ текущем приложении нет управляемых разработчиком учётных записей, входа, рекламы, аналитики, платежей или облачной синхронизации. Приложение намеренно не передаёт разработчику прогресс чтения и ссылки на избранные аяты. Внешние сервисы всё же получают данные, необходимые для ответа на запросы API, включая обычные сведения о соединении.\n\n## 2. Данные и цели использования\n\n| Данные | Цель | Где обрабатываются и хранятся |\n| --- | --- | --- |\n| Текущие координаты, если разрешён доступ к геопозиции | Автоматический выбор места для намазов и направление киблы | Используются на устройстве, могут сохраняться как последнее определённое местоположение, передаются AlAdhan при запросах намазов/восхода к этому источнику и могут передаваться Apple для обратного геокодирования |\n| Выбранные вручную, избранные и недавние города | Место для намазов и быстрое переключение | Хранятся на устройстве; AlAdhan получает выбранные координаты для своих запросов намазов/восхода. При выборе QMİ/Minber сервис Minber вместо этого получает идентификатор города в расписании, год и месяц |\n| Текст поиска города | Поиск города или сочетания страны и города | Передаётся службе геокодирования Apple; запросы и результаты могут временно оставаться в памяти приложения |\n| Показания и точность компаса | Направление на Каабу | Используются на устройстве; код приложения не передаёт показания разработчику или поставщикам контента |\n| Номера сур/аятов, выбор перевода и языка | Получение текста Корана | Передаются в запросах Quran.com / Quran Foundation; поставщик также получает обычные сведения о запросе и соединении, например IP-адрес |\n| Место чтения и ссылки на избранное в Коране | Продолжение чтения и открытие сохранённых сур/аятов | Хранятся на устройстве с метаданными для отображения суры; намеренно не выгружаются приложением |\n| Размер шрифта/режим чтения, оформление, метод расчёта, мазхаб и корректировки | Применение ваших предпочтений | Хранятся на устройстве; настройки расчёта включаются в соответствующие запросы AlAdhan |\n| Настройки уведомлений и запланированные напоминания | Напоминания о намазах, необязательные — о восходе, и ежедневные — о Коране | Хранятся на устройстве и планируются локальной системой уведомлений Apple |\n| Скопированный или отправленный текст аята | Ваше явное действие копирования/отправки | Записывается в системный буфер обмена или передаётся выбранному вами получателю |\n\nВыбор города вручную позволяет обойтись без GPS при выборе, однако поиск города по-прежнему использует геокодирование Apple, а запросы AlAdhan передают координаты выбранного города. Если вместо этого выбрать необязательное расписание QMİ/Minber, Minber получает только идентификатор города в расписании, год и месяц; координаты, мазхаб и корректировки в минутах ему не передаются.\n\n## 3. Внешние сервисы\n\nТекущая сборка обращается к этим сервисам непосредственно с вашего устройства:\n\n- **AlAdhan:** получает место для намазов, запрошенную дату, метод расчёта, мазхаб и корректировки в минутах для времени намазов и восхода. См. [сведения об авторах и условия AlAdhan](https://aladhan.com/credits-and-terms).\n- **Minber.az (необязательное расписание QMİ):** получает запрос справочника городов, идентификатор выбранного города в расписании, год и месяц для времени намазов и восхода, а также обычные сведения о соединении, например IP-адрес. GPS-координаты, мазхаб, ручные корректировки и настройки уведомлений не передаются Minber. Месячные ответы кратковременно повторно используются в памяти; ежедневное время намазов использует существующий кэш намазов на устройстве. См. [расписание Minber](https://namaz.minber.az/).\n- **Quran.com / Quran Foundation:** получает ссылки на запрашиваемый контент и параметры перевода/языка. См. [политику конфиденциальности Quran.com](https://quran.com/privacy) и [условия для разработчиков Quran Foundation](https://api-docs.quran.com/legal/developer-terms/).\n- **Apple:** обеспечивает разрешение на доступ к геопозиции, геокодирование, локальные уведомления и службы операционной системы. См. [информацию Apple о конфиденциальности](https://www.apple.com/legal/privacy/).\n\nЭти поставщики могут обрабатывать IP-адреса, журналы серверов и другие сведения в соответствии со своими политиками. Разработчик не контролирует сроки их хранения. Итоговые сведения о конфиденциальности в App Store должны учитывать фактическую практику всех применимых поставщиков услуг.\n\nAdhan Swift рассчитывает время намазов на устройстве; библиотеке расчёта не нужны удалённые запросы. Текущий сетевой клиент использует временную URLSession с отключённым постоянным URLCache. Это не мешает поставщикам сохранять собственные журналы запросов.\n\n## 4. Локальное хранение, сроки и удаление\n\nПредпочтения, выбранные местоположения, сохранённые города, прогресс чтения и ссылки на избранное в Коране хранятся в локальном UserDefaults приложения. Загруженное время намазов и доступное время восхода кэшируются в файлах JSON в каталоге Application Support приложения. Ответы с текстом Корана загружаются онлайн и не сохраняются как кэш для чтения без интернета. Виджет аята дня хранит ссылку на аят без арабского текста или перевода. Общие файлы виджетов исключены из резервного копирования. Эти локальные файлы/настройки могут включаться в резервные копии в зависимости от устройства и настроек резервного копирования Apple; приложение не реализует собственную синхронизацию iCloud.\n\nТекущие локальные предпочтения и сохранённые ссылки остаются, пока вы не измените/удалите их или не удалите приложение. Избранные записи можно удалить с помощью звезды или элементов редактирования. Удаление приложения удаляет его локальный контейнер с учётом поведения выгрузки, резервного копирования и восстановления Apple; выгрузка приложения отличается от его удаления.\n\nКонтент Корана из старых сборок удаляется из файлового кэша при инициализации. Устаревший текст виджета аята дня отбрасывается при чтении. Для чтения Корана без интернета потребуется будущая одобренная интеграция Content Sync; обычные ответы API используются только для отображения онлайн.\n\nСохранённые места чтения и избранное содержат ссылки и метаданные отображения, а не дополнительные копии арабского текста аятов или перевода. Тексты аятов и перевода не сохраняются в кэше загруженного контента.\n\n## 5. Уведомления\n\nУведомления являются локальными и планируются на устройстве через платформу Apple UserNotifications. Эта реализация не регистрируется для удалённых push-уведомлений и не отправляет push-токен устройства на сервер разработчика.\n\nВы можете разрешить или отключить уведомления в настройках iOS и менять предпочтения напоминаний в приложении. Напоминания о намазах и необязательные напоминания о восходе охватывают скользящий период в семь дней, который обновляется при активации приложения или изменении соответствующих настроек. Напоминания о восходе по умолчанию выключены и включаются отдельно в настройках; при обновлении прежние предпочтения сохраняют существующие настройки намазов. Для восхода используется выбранный источник или локальный расчёт и часовой пояс места для намазов. Если время восхода недоступно или уже прошло, напоминание на эту дату не планируется. Восход не меняет обратный отсчёт пяти намазов. Выключение переключателя отменяет ожидающие напоминания о восходе. Выбранный звук и разрешение iOS применяются к уведомлениям и о намазах, и о восходе. Настройки уведомлений не передаются поставщикам контента. Ежедневное напоминание о Коране повторяется в 08:00 по местному времени. Разрешения, «Фокусирование», системные настройки уведомлений и состояние устройства могут влиять на доставку и звук.\n\n## Виджеты экрана «Домой»\n\nПри добавлении виджетов приложение и его расширение WidgetKit обмениваются локальными снимками отображения через App Group. Они включают время намазов с названием города/часовым поясом, ссылку на аят дня, выбранные настройки перевода/языка и ссылку на последнюю прочитанную суру/аят. Пока разрешения не подтверждены, ежедневный виджет содержит только ссылку; он не отображает и не сохраняет арабский текст или перевод. iOS управляет отображёнными снимками виджетов. Снимок намазов не содержит GPS-координат, а снимок чтения — текста аята.\n\nРасширение может запрашивать метаданные глав у Quran.com / Quran Foundation для выбора ссылки на сегодняшний аят без запроса его текста. При таком запросе метаданных виджета поставщик получает запрошенные параметры метаданных/языка и сведения о соединении. После открытия онлайн-чтения могут запрашиваться текст аята и перевод, как описано выше. Время обновления виджетов контролируется iOS. Расширение не запрашивает GPS и не использует сервер виджетов разработчика.\n\nОбщие файлы снимков исключены из резервного копирования и защищены до первой разблокировки устройства после перезапуска. Виджет может раскрывать контент или ссылку на место чтения тем, кто видит ваш экран «Домой»; виджет можно удалить средствами iOS. Виджет «Продолжить чтение» помечен как содержащий конфиденциальные данные с учётом поведения системы.\n\n## 6. Копирование, отправка и поддержка\n\nПри копировании аята текст записывается в системный буфер обмена. Доступность буфера на других ваших устройствах может зависеть от настроек универсального буфера обмена Apple. При отправке выбранный текст передаётся указанному вами приложению/сервису, которое затем обрабатывает его по своим условиям конфиденциальности.\n\nПриложение не отправляет разработчику диагностические отчёты автоматически. Сведения, которые вы включаете в обращение в поддержку, обрабатываются используемым каналом, например GitHub Issues. Содержимое публичных обращений может быть видно другим; для частной поддержки и запросов о конфиденциальности пишите на minaya.yagubova@icloud.com.\n\n## 7. Ваш выбор\n\n- Откажитесь от доступа к геопозиции или отзовите его в настройках iOS и выберите город для намазов вручную. Для работы киблы в реальном времени нужен доступ к геопозиции.\n- Отключите разрешение на уведомления или отдельные напоминания.\n- Удаляйте избранные города, суры и аяты соответствующими элементами управления.\n- Решайте, копировать/отправлять ли контент и обращаться ли в поддержку.\n- Удалите приложение, чтобы удалить его локальный контейнер с учётом поведения резервного копирования/восстановления Apple.\n\nВ приложении нет серверной учётной записи для удаления. Запросы о сведениях, хранящихся у внешних поставщиков, следует также направлять этим поставщикам.\n\n## 8. Безопасность и международная обработка\n\nЗапросы API используют HTTPS. Доступ к локальному хранилищу приложения регулируется песочницей iOS и средствами безопасности платформы. Невозможно гарантировать абсолютную безопасность любой системы передачи или хранения.\n\nЗапросы сторонним сервисам могут обрабатываться в других странах. Разработчик не устанавливал независимо места размещения всех поставщиков и правовые условия передачи данных; перед публичным выпуском их необходимо проверить в применимых случаях.\n\n## 9. Дети\n\nТекущее приложение не предоставляет детских учётных записей, возрастного профилирования, рекламы или намеренного механизма сбора персональных данных детей. Это не означает, что приложение входит в категорию Apple «Для детей». Разработчик должен выбрать подходящую аудиторию/возрастной рейтинг App Store и изучить дополнительные обязательства, прежде чем ориентировать приложение на детей.\n\n## 10. Изменения и контакты\n\nЭта политика обновляется при изменении потоков данных, поставщиков, сроков хранения или функций приложения. Дата выше указывает последнюю редакцию.\n\nДля поддержки и запросов о конфиденциальности свяжитесь с Minaya по адресу [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com). Инструкции по обращениям см. в [CONTACT.md](CONTACT.md). Не отправляйте конфиденциальные сведения в публичном обращении."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Islamic Companion — Məxfilik siyasəti\n\n**Son yenilənmə:** 17 noyabr 2026\n\n**Tərtibatçı:** Minaya ([mnyx7](https://github.com/mnyx7))\n\n## 1. Əhatə dairəsi\n\nBu sənəd namaz vaxtlarını, qiblə istiqamətini və Quran oxumağı təmin edən iOS tətbiqi Islamic Companion (`prayeree`) daxilindəki cari məlumat axınlarını izah edir. Cihazınızda saxlanılan məlumatlarla tələb etdiyiniz funksiyaları təmin etmək üçün kənar xidmət təminatçılarına göndərilən məlumatları fərqləndirir.\n\nCari tətbiqdə tərtibatçının idarə etdiyi hesab, giriş, reklam, analitika, ödəniş və ya bulud sinxronizasiya xidməti yoxdur. Tətbiq oxu irəliləyişini və seçilmiş ayələrin istinadlarını tərtibatçıya məqsədli şəkildə ötürmür. Kənar xidmətlər yenə də API sorğularına cavab vermək üçün lazım olan məlumatları, o cümlədən adi bağlantı məlumatlarını alır.\n\n## 2. Məlumatlar və məqsədlər\n\n| Məlumat | Məqsəd | Harada emal olunur və saxlanılır |\n| --- | --- | --- |\n| Məkana girişə icazə verdikdə cari koordinatlar | Namaz məkanının avtomatik seçilməsi və qiblə istiqaməti | Koordinatlar cihazda istifadə olunur, son müəyyən edilmiş məkan kimi saxlanıla bilər, namaz/günəşin doğması sorğuları üçün AlAdhan mənbəyindən istifadə ediləndə ona göndərilir və tərs geokodlaşdırma üçün Apple-a göndərilə bilər |\n| Əl ilə seçilmiş, seçilmişlərə əlavə olunmuş və son istifadə olunan şəhərlər | Namaz məkanı və sürətli keçid | Cihazda saxlanılır; AlAdhan öz namaz/günəşin doğması sorğuları üçün seçilmiş koordinatları alır. QMİ/Minber seçildikdə Minber bunun əvəzinə cədvəldəki şəhərin identifikatorunu, ili və ayı alır |\n| Şəhər axtarışı mətni | Şəhəri və ya ölkə/şəhər birləşməsini tapmaq | Apple-ın geokodlaşdırma xidmətinə göndərilir; sorğu və nəticələr müvəqqəti olaraq tətbiqin yaddaşında qala bilər |\n| Kompas istiqaməti və dəqiqliyi | Kəbəyə doğru istiqaməti göstərmək | Cihazda istifadə olunur; tətbiq kodu istiqamət məlumatlarını tərtibatçıya və ya məzmun təminatçılarına göndərmir |\n| Surə/ayə istinadları, tərcümə seçimi və dil | Quran məzmununu əldə etmək | Quran.com / Quran Foundation sorğularında göndərilir; təminatçı IP ünvanı kimi adi sorğu/bağlantı məlumatlarını da alır |\n| Oxu mövqeyi və Qurandakı seçilmişlərin istinadları | Oxumağa davam etmək və saxlanmış surə/ayələri yenidən açmaq | Surənin göstərilməsi üçün metaməlumatlarla cihazda saxlanılır; tətbiq tərəfindən məqsədli şəkildə yüklənmir |\n| Oxu ölçüsü/rejimi, görünüş, hesablama üsulu, məzhəb və düzəlişlər | Seçimlərinizi tətbiq etmək | Cihazda saxlanılır; hesablama parametrləri müvafiq AlAdhan sorğularına daxil edilir |\n| Bildiriş seçimləri və planlaşdırılmış xatırlatmalar | Namaz, istəyə bağlı günəşin doğması və gündəlik Quran xatırlatmaları | Cihazda saxlanılır və Apple-ın yerli bildiriş sistemi ilə planlaşdırılır |\n| Kopyalanmış və ya paylaşılmış ayə mətni | Açıq şəkildə seçdiyiniz kopyalama/paylaşma əməliyyatı | Sistem mübadilə buferinə yazılır və ya seçdiyiniz ünvana ötürülür |\n\nŞəhərin əl ilə seçilməsi bu seçim üçün GPS-dən istifadənin qarşısını alır, lakin şəhər axtarışı yenə də Apple geokodlaşdırmasını tələb edir və AlAdhan sorğuları seçilmiş şəhərin koordinatlarını göndərir. Bunun əvəzinə istəyə bağlı QMİ/Minber cədvəlini seçsəniz, Minber yalnız cədvəldəki şəhərin identifikatorunu, ili və ayı alır; koordinatlar, məzhəb və dəqiqə düzəlişləri Minber-ə göndərilmir.\n\n## 3. Kənar xidmətlər\n\nCari versiya bu xidmətlərlə birbaşa cihazınızdan əlaqə saxlayır:\n\n- **AlAdhan:** namaz və günəşin doğması vaxtları üçün namaz məkanını, sorğu tarixini, hesablama üsulunu, məzhəbi və dəqiqə düzəlişlərini alır. [AlAdhan-ın müəllif məlumatlarına və şərtlərinə](https://aladhan.com/credits-and-terms) baxın.\n- **Minber.az (istəyə bağlı QMİ cədvəli):** şəhər siyahısı sorğusunu və namaz/günəşin doğması vaxtları üçün seçilmiş şəhərin cədvəl identifikatorunu, ili və ayı, həmçinin IP ünvanı kimi adi bağlantı məlumatlarını alır. GPS koordinatları, məzhəb, əl ilə düzəlişlər və bildiriş seçimləri Minber-ə göndərilmir. Aylıq cavablar qısa müddət yaddaşda təkrar istifadə olunur; gündəlik namaz vaxtları cihazdakı mövcud namaz keşindən istifadə edir. [Minber namaz vaxtlarına](https://namaz.minber.az/) baxın.\n- **Quran.com / Quran Foundation:** tələb olunan məzmun istinadlarını və tərcümə/dil parametrlərini alır. [Quran.com-un məxfilik siyasətinə](https://quran.com/privacy) və [Quran Foundation-ın tərtibatçı şərtlərinə](https://api-docs.quran.com/legal/developer-terms/) baxın.\n- **Apple:** məkan icazəsini, geokodlaşdırmanı, yerli bildirişləri və əməliyyat sistemi xidmətlərini təmin edir. [Apple-ın məxfilik məlumatlarına](https://www.apple.com/legal/privacy/) baxın.\n\nBu təminatçılar IP ünvanlarını, server qeydlərini və digər məlumatları öz siyasətlərinə uyğun emal edə bilərlər. Tərtibatçı onların saxlama müddətlərinə nəzarət etmir. App Store-da yekun məxfilik açıqlamaları bütün müvafiq xidmət təminatçılarının faktiki təcrübələrini nəzərə almalıdır.\n\nAdhan Swift namaz vaxtlarını cihazda hesablayır; hesablama kitabxanası uzaq sorğu tələb etmir. Cari şəbəkə müştərisi daimi URLCache söndürülmüş müvəqqəti URLSession istifadə edir. Bu, təminatçıların öz sorğu qeydlərini saxlamasına mane olmur.\n\n## 4. Yerli saxlama, saxlama müddəti və silinmə\n\nSeçimlər, seçilmiş məkanlar, saxlanmış şəhərlər, oxu irəliləyişi və Qurandakı seçilmişlərin istinadları tətbiqin yerli UserDefaults yaddaşında saxlanılır. Alınmış namaz vaxtları və mövcud günəşin doğması vaxtları tətbiqin Application Support qovluğunda JSON faylları kimi keşlənir. Quran cavabları onlayn alınır və oflayn məzmun keşi kimi saxlanılmır. Gündəlik ayə vidceti ərəb mətni və ya tərcümə olmadan ayə istinadını saxlayır. Paylaşılan vidcet faylları ehtiyat nüsxədən çıxarılıb. Bu yerli fayllar/parametrlər cihazınıza və Apple-ın ehtiyat nüsxə parametrlərinə uyğun olaraq ehtiyat nüsxələrə daxil edilə bilər; tətbiq öz iCloud sinxronizasiyasını həyata keçirmir.\n\nCari yerli seçimlər və saxlanmış istinadlar siz onları dəyişənədək/silənədək və ya tətbiqi silənədək qalır. Seçilmiş qeydlər tətbiqin ulduz/redaktə idarəetmələri ilə silinə bilər. Tətbiqin silinməsi Apple-ın tətbiqi boşaltma, ehtiyat nüsxə və bərpa davranışı nəzərə alınmaqla onun yerli konteynerini silir; tətbiqi boşaltmaq onu silməkdən fərqlidir.\n\nKöhnə versiyalardakı Quran məzmunu başlanğıcda fayl keşindən silinir. Gündəlik ayə vidcetinin köhnə mətni oxunarkən atılır. Quranı oflayn oxumaq gələcəkdə təsdiqlənmiş Content Sync inteqrasiyasını tələb edir; adi API cavabları yalnız onlayn göstərilmə üçün istifadə olunur.\n\nSaxlanmış oxu mövqeləri və seçilmişlər ərəb ayə mətninin və ya tərcümənin əlavə nüsxələri əvəzinə istinadlar və göstərmə metaməlumatları saxlayır. Ayə və tərcümə mətni alınmış məzmun keşində saxlanılmır.\n\n## 5. Bildirişlər\n\nBildirişlər Apple-ın UserNotifications çərçivəsi vasitəsilə cihazda planlaşdırılan yerli bildirişlərdir. Bu tətbiq uzaq push bildirişlərinə qeydiyyatdan keçmir və cihazın push tokenini tərtibatçı serverinə göndərmir.\n\niOS parametrlərində bildirişlərə icazə verə və ya onları söndürə, tətbiqdə isə xatırlatma seçimlərini dəyişə bilərsiniz. Namaz və istəyə bağlı günəşin doğması xatırlatmaları tətbiq aktivləşəndə və ya müvafiq parametrlər dəyişəndə yenilənən yeddi günlük dövrü əhatə edir. Günəşin doğması xatırlatmaları standart olaraq söndürülüb və parametrlərdə ayrıca aktiv edilə bilər; yenilənmə zamanı əvvəlki seçimlərin mövcud namaz parametrləri saxlanılır. Günəşin doğması üçün seçilmiş mənbə və ya yerli hesablama və namaz məkanının saat qurşağı istifadə olunur. Günəşin doğması vaxtı mövcud deyilsə və ya artıq keçibsə, həmin tarix üçün xatırlatma planlaşdırılmır. Günəşin doğması beş namazın geri sayımını dəyişmir. Onun keçidini söndürmək gözləyən günəşin doğması xatırlatmalarını ləğv edir. Seçilmiş bildiriş səsi və iOS icazəsi həm namaz, həm də günəşin doğması bildirişlərinə tətbiq olunur. Heç bir bildiriş seçimi məzmun təminatçısına göndərilmir. Gündəlik Quran xatırlatması yerli vaxtla 08:00-da təkrarlanır. İcazə parametrləri, Fokus, sistem bildiriş konfiqurasiyası və cihazın vəziyyəti çatdırılmaya və səsə təsir edə bilər.\n\n## Əsas ekran vidcetləri\n\nVidcet əlavə etsəniz, tətbiq və onun WidgetKit genişlənməsi App Group vasitəsilə yerli göstərmə görüntülərini paylaşır. Bunlara şəhər adı/saat qurşağı ilə namaz vaxtları, gündəlik ayə istinadı, seçilmiş tərcümə/dil parametrləri və son oxunmuş surə/ayə istinadı daxildir. İcazələr təsdiqlənənədək gündəlik vidcet yalnız istinad göstərir; ərəb mətnini və ya tərcüməni göstərmir və saxlamır. Vidcetlərin hazırlanmış görüntülərini iOS idarə edir. Namaz vidcetinin görüntüsündə GPS koordinatları, oxu görüntüsündə isə ayə mətni yoxdur.\n\nGenişlənmə ayə mətnini istəmədən bugünkü ayə istinadını seçmək üçün Quran.com / Quran Foundation-dan surə metaməlumatlarını tələb edə bilər. Bu vidcet metaməlumat sorğusunda təminatçı tələb olunan metaməlumat/dil parametrlərini və bağlantı məlumatlarını alır. Onlayn oxu görünüşünün açılması yuxarıda təsvir edildiyi kimi ayə/tərcümə məzmununun sorğulanmasına səbəb ola bilər. Vidcet yenilənmə vaxtlarını iOS idarə edir. Genişlənmə GPS tələb etmir və tərtibatçının idarə etdiyi vidcet serverindən istifadə etmir.\n\nPaylaşılan görüntü faylları ehtiyat nüsxədən çıxarılıb və cihaz yenidən başladıqdan sonra ilk dəfə kiliddən açılanadək qorunur. Vidcet əsas ekranınızı görə bilən şəxsə məzmunu və ya oxu istinadını göstərə bilər; vidceti iOS idarəetmələri ilə silə bilərsiniz. “Oxumağa davam et” vidceti sistemin davranışı nəzərə alınmaqla məxfiliyə həssas kimi işarələnib.\n\n## 6. Kopyalama, paylaşma və dəstək\n\nAyənin kopyalanması mətni sistem mübadilə buferinə yazır. Buferin digər cihazlarınızda əlçatanlığı Apple-ın Universal Clipboard parametrlərindən asılı ola bilər. Paylaşma seçilmiş mətni seçdiyiniz tətbiqə/xidmətə ötürür; həmin xidmət sonra onu öz məxfilik şərtlərinə uyğun emal edir.\n\nTətbiq diaqnostika hesabatlarını tərtibatçıya avtomatik göndərmir. Dəstək sorğusuna daxil etməyi seçdiyiniz məlumatlar GitHub Issues kimi istifadə etdiyiniz kanal tərəfindən emal olunur. Açıq müraciətin məzmunu başqalarına görünə bilər; şəxsi dəstək və ya məxfilik sorğuları üçün minaya.yagubova@icloud.com ünvanına yazın.\n\n## 7. Seçimləriniz\n\n- iOS parametrlərində məkan icazəsindən imtina edin və ya onu ləğv edib namaz şəhərini əl ilə seçin. Canlı qiblə funksiyası məkana giriş tələb edir.\n- Bildiriş icazəsini və ya ayrı-ayrı xatırlatma seçimlərini söndürün.\n- Müvafiq idarəetmələr vasitəsilə seçilmiş şəhərləri, surələri və ayələri silin.\n- Məzmunu kopyalayıb/paylaşmağı və ya dəstək sorğusu göndərməyi özünüz seçin.\n- Apple-ın ehtiyat nüsxə/bərpa davranışı nəzərə alınmaqla yerli konteyneri silmək üçün tətbiqi silin.\n\nTətbiqdə silinəcək server hesabı yoxdur. Kənar təminatçıların saxladığı məlumatlarla bağlı sorğular həmin təminatçılara da ünvanlanmalıdır.\n\n## 8. Təhlükəsizlik və beynəlxalq emal\n\nAPI sorğuları HTTPS istifadə edir. Yerli tətbiq yaddaşına giriş iOS-un izolyasiya və platforma təhlükəsizliyi qaydalarına tabedir. Heç bir ötürmə və ya saxlama sisteminin tam təhlükəsizliyinə zəmanət verilə bilməz.\n\nÜçüncü tərəf xidmətlərinə sorğular sizin ölkənizdən fərqli ölkələrdə emal oluna bilər. Tərtibatçı hər təminatçının hostinq yerlərini və hüquqi məlumat ötürmə razılaşmalarını müstəqil müəyyən etməyib; ictimai buraxılışdan əvvəl bunlar müvafiq qaydada nəzərdən keçirilməlidir.\n\n## 9. Uşaqlar\n\nCari tətbiq uşaq hesabları, yaş profilləşdirməsi, reklam və ya uşaqların şəxsi məlumatlarının məqsədli toplanması mexanizmini təmin etmir. Bu, tətbiqin Apple-ın Uşaqlar kateqoriyasına aid olması demək deyil. Tərtibatçı uşaqları hədəfləməzdən əvvəl uyğun App Store auditoriyasını/yaş reytinqini seçməli və əlavə öhdəlikləri nəzərdən keçirməlidir.\n\n## 10. Dəyişikliklər və əlaqə\n\nTətbiqin məlumat axınları, təminatçıları, saxlama müddətləri və ya funksiyaları dəyişdikdə bu siyasət yenilənəcək. Yuxarıdakı tarix son redaksiyanı göstərir.\n\nDəstək və məxfilik sorğuları üçün Minaya ilə [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com) ünvanında əlaqə saxlayın. Müraciət qaydaları üçün [CONTACT.md](CONTACT.md) sənədinə baxın. Açıq müraciətdə həssas məlumat göndərməyin."
+          }
+        }
+      }
+    },
+    "settings.support_body" : {
+      "extractionState" : "manual",
+      "comment" : "Complete in-app document. Preserve brand names, links, and policy meaning.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Contact and support\n\n**Application:** Islamic Companion (`prayeree`)\n\n**Developer:** Minaya\n\n**GitHub:** [mnyx7](https://github.com/mnyx7)\n\n**Repository:** [mnyx7/prayeree](https://github.com/mnyx7/prayeree)\n\n**Support and privacy email:** [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com)\n\n## Technical support\n\nIf repository Issues are enabled and accessible, [open an issue](https://github.com/mnyx7/prayeree/issues/new) for bugs, feature requests, or documentation corrections.\n\nInclude the app version, iOS version, device model, steps to reproduce, expected behavior, and what happened. A screenshot can help. Avoid including tokens, passwords, precise location, or other personal information in a public issue.\n\nFor notifications, say whether the alert was for a prayer, sunrise, or the daily Quran reminder; include whether permission was enabled and whether the issue occurred with the app open, in the background, or closed. For prayer or sunrise times, include the city, calendar date, timezone, selected source/calculation method, and any prayer adjustments. Madhab is relevant for calculated prayer times; Minber uses a fixed city timetable. Exact GPS coordinates are not necessary for an initial report.\n\n## Privacy requests\n\nSee the [privacy policy](PRIVACY_POLICY.md). This build stores reading progress, favorites, and preferences on the device and does not provide developer-operated accounts. Removing the app removes its local app container, subject to Apple's backup/restore behavior.\n\nFor private support and privacy requests, email minaya.yagubova@icloud.com. GitHub documentation links must be accessible without signing in before using them as public App Store URLs.\n\n## Content corrections and rights\n\nFor a translation/content concern, identify the surah and ayah reference, the selected translation or edition, and the nature of the concern. Do not post an entire copyrighted translation as an attachment. Provider copyright and licensing requests should also be directed to the relevant rights holder or Quran Foundation through its [official documentation/contact information](https://api-docs.quran.com/legal/developer-terms/).\n\nFor a Minber/QMİ timetable discrepancy, include the city, date, and displayed time, and compare it with [Minber’s published timetable](https://namaz.minber.az/). Minber is a third-party distributor of QMİ-based timetables. API publishing/redistribution permission and provider corrections should be confirmed with the operator; the app does not claim QMİ endorsement.\n\nNo support response time is guaranteed.\n"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# التواصل والدعم\n\n**التطبيق:** Islamic Companion (`prayeree`)\n\n**المطوّرة:** Minaya\n\n**GitHub:** [mnyx7](https://github.com/mnyx7)\n\n**المستودع:** [mnyx7/prayeree](https://github.com/mnyx7/prayeree)\n\n**بريد الدعم والخصوصية:** [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com)\n\n## الدعم الفني\n\nإذا كانت بلاغات المستودع مفعّلة ومتاحة، [افتح بلاغًا](https://github.com/mnyx7/prayeree/issues/new) للأخطاء أو طلبات الميزات أو تصحيحات التوثيق.\n\nأدرج إصدار التطبيق وإصدار iOS وطراز الجهاز وخطوات إعادة المشكلة والسلوك المتوقع وما حدث. وقد تساعد لقطة شاشة. تجنب إدراج الرموز السرية أو كلمات المرور أو الموقع الدقيق أو أي معلومات شخصية أخرى في بلاغ عام.\n\nبالنسبة إلى الإشعارات، وضّح ما إذا كان التنبيه للصلاة أو الشروق أو تذكير القرآن اليومي؛ واذكر ما إذا كان الإذن مفعّلًا وما إذا حدثت المشكلة والتطبيق مفتوح أو في الخلفية أو مغلق. ولمواقيت الصلاة أو الشروق، أدرج المدينة والتاريخ والمنطقة الزمنية والمصدر أو طريقة الحساب المختارة وأي تعديلات للصلاة. المذهب مهم لمواقيت الصلاة المحسوبة؛ أما Minber فيستخدم جدولًا ثابتًا للمدينة. ولا تلزم إحداثيات GPS الدقيقة للبلاغ الأولي.\n\n## طلبات الخصوصية\n\nراجع [سياسة الخصوصية](PRIVACY_POLICY.md). يحفظ هذا الإصدار تقدم القراءة والمفضلة والتفضيلات على الجهاز، ولا يوفّر حسابات يديرها المطوّر. يؤدي حذف التطبيق إلى إزالة حاويته المحلية، مع مراعاة سلوك Apple في النسخ الاحتياطي والاستعادة.\n\nللدعم الخاص وطلبات الخصوصية، راسل minaya.yagubova@icloud.com. يجب أن تكون روابط توثيق GitHub متاحة دون تسجيل دخول قبل استخدامها كروابط عامة في App Store.\n\n## تصحيح المحتوى والحقوق\n\nللملاحظات المتعلقة بالترجمة أو المحتوى، حدّد مرجع السورة والآية والترجمة أو الطبعة المختارة وطبيعة المشكلة. ولا تنشر ترجمة كاملة محمية بحقوق النشر كمرفق. وينبغي أيضًا توجيه طلبات حقوق النشر والترخيص الخاصة بالمزوّد إلى صاحب الحقوق المعني أو Quran Foundation عبر [توثيقه ومعلومات التواصل الرسمية](https://api-docs.quran.com/legal/developer-terms/).\n\nعند وجود اختلاف في جدول Minber/QMİ، أدرج المدينة والتاريخ والوقت المعروض، وقارنه مع [جدول Minber المنشور](https://namaz.minber.az/). Minber موزّع خارجي لجداول مبنية على QMİ. ويجب تأكيد إذن نشر API أو إعادة توزيعه وتصحيحات المزوّد مع المشغّل؛ ولا يدّعي التطبيق حصوله على تأييد QMİ.\n\nلا يوجد ضمان لمدة استجابة الدعم."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Контакты и поддержка\n\n**Приложение:** Islamic Companion (`prayeree`)\n\n**Разработчик:** Minaya\n\n**GitHub:** [mnyx7](https://github.com/mnyx7)\n\n**Репозиторий:** [mnyx7/prayeree](https://github.com/mnyx7/prayeree)\n\n**Почта для поддержки и вопросов конфиденциальности:** [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com)\n\n## Техническая поддержка\n\nЕсли раздел Issues репозитория включён и доступен, [создайте обращение](https://github.com/mnyx7/prayeree/issues/new) об ошибке, запросе функции или исправлении документации.\n\nУкажите версию приложения и iOS, модель устройства, шаги воспроизведения, ожидаемое поведение и то, что произошло. Может помочь снимок экрана. Не включайте токены, пароли, точную геопозицию или другие персональные данные в публичное обращение.\n\nДля уведомлений укажите, касалось ли оно намаза, восхода или ежедневного напоминания о Коране; было ли разрешение включено и было ли приложение открыто, в фоне или закрыто. Для времени намаза или восхода укажите город, календарную дату, часовой пояс, выбранный источник/метод расчёта и корректировки намазов. Мазхаб важен для рассчитываемого времени намазов; Minber использует фиксированное городское расписание. Для первого обращения точные GPS-координаты не нужны.\n\n## Запросы о конфиденциальности\n\nСм. [политику конфиденциальности](PRIVACY_POLICY.md). Эта сборка хранит прогресс чтения, избранное и предпочтения на устройстве и не предоставляет учётных записей разработчика. Удаление приложения удаляет его локальный контейнер с учётом поведения резервного копирования/восстановления Apple.\n\nДля частной поддержки и запросов о конфиденциальности пишите на minaya.yagubova@icloud.com. Ссылки на документацию GitHub должны быть доступны без входа, прежде чем использовать их как публичные URL в App Store.\n\n## Исправления контента и права\n\nПри вопросах о переводе/контенте укажите суру и аят, выбранный перевод или издание и суть проблемы. Не прикладывайте целиком перевод, защищённый авторским правом. Запросы об авторских правах и лицензировании поставщика также следует направлять соответствующему правообладателю или Quran Foundation через [официальную документацию и контакты](https://api-docs.quran.com/legal/developer-terms/).\n\nПри расхождении с расписанием Minber/QMİ укажите город, дату и отображаемое время и сравните их с [опубликованным расписанием Minber](https://namaz.minber.az/). Minber — сторонний распространитель расписаний на основе QMİ. Разрешения на публикацию/распространение API и исправления поставщика нужно подтверждать у оператора; приложение не заявляет об одобрении QMİ.\n\nСрок ответа поддержки не гарантируется."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# Əlaqə və dəstək\n\n**Tətbiq:** Islamic Companion (`prayeree`)\n\n**Tərtibatçı:** Minaya\n\n**GitHub:** [mnyx7](https://github.com/mnyx7)\n\n**Repozitoriya:** [mnyx7/prayeree](https://github.com/mnyx7/prayeree)\n\n**Dəstək və məxfilik üçün e-poçt:** [minaya.yagubova@icloud.com](mailto:minaya.yagubova@icloud.com)\n\n## Texniki dəstək\n\nRepozitoriyanın Issues bölməsi aktiv və əlçatandırsa, xətalar, funksiya təklifləri və ya sənədləşmə düzəlişləri üçün [müraciət yaradın](https://github.com/mnyx7/prayeree/issues/new).\n\nTətbiqin və iOS-un versiyasını, cihaz modelini, problemi təkrarlamaq üçün addımları, gözlənilən davranışı və baş verəni qeyd edin. Ekran görüntüsü kömək edə bilər. Açıq müraciətə tokenlər, parollar, dəqiq məkan və ya digər şəxsi məlumatlar daxil etməyin.\n\nBildirişlər üçün onun namaz, günəşin doğması və ya gündəlik Quran xatırlatması olduğunu bildirin; icazənin aktiv olub-olmadığını və problem zamanı tətbiqin açıq, arxa planda və ya bağlı olduğunu qeyd edin. Namaz və ya günəşin doğması vaxtları üçün şəhəri, təqvim tarixini, saat qurşağını, seçilmiş mənbəni/hesablama üsulunu və namaz düzəlişlərini əlavə edin. Məzhəb hesablanan namaz vaxtları üçün əhəmiyyətlidir; Minber sabit şəhər cədvəlindən istifadə edir. İlkin müraciət üçün dəqiq GPS koordinatları lazım deyil.\n\n## Məxfilik sorğuları\n\n[Məxfilik siyasətinə](PRIVACY_POLICY.md) baxın. Bu versiya oxu irəliləyişini, seçilmişləri və seçimləri cihazda saxlayır və tərtibatçının idarə etdiyi hesablar təqdim etmir. Tətbiqin silinməsi Apple-ın ehtiyat nüsxə/bərpa davranışı nəzərə alınmaqla yerli tətbiq konteynerini silir.\n\nŞəxsi dəstək və məxfilik sorğuları üçün minaya.yagubova@icloud.com ünvanına yazın. GitHub sənədləşmə keçidləri App Store-da açıq URL kimi istifadə edilməzdən əvvəl hesaba giriş olmadan əlçatan olmalıdır.\n\n## Məzmun düzəlişləri və hüquqlar\n\nTərcümə/məzmun problemi üçün surə və ayə istinadını, seçilmiş tərcüməni və ya nəşri və problemin mahiyyətini qeyd edin. Müəllif hüquqları ilə qorunan tərcüməni bütöv şəkildə əlavə kimi paylaşmayın. Təminatçının müəllif hüquqları və lisenziyalaşdırılması ilə bağlı sorğular müvafiq hüquq sahibinə və ya Quran Foundation-a onun [rəsmi sənədləşməsi/əlaqə məlumatları](https://api-docs.quran.com/legal/developer-terms/) vasitəsilə də ünvanlanmalıdır.\n\nMinber/QMİ cədvəli ilə uyğunsuzluq olduqda şəhəri, tarixi və göstərilən vaxtı qeyd edib [Minber-in dərc etdiyi cədvəllə](https://namaz.minber.az/) müqayisə edin. Minber QMİ əsaslı cədvəllərin üçüncü tərəf yayıcısıdır. API-nin dərc edilməsi/təkrar yayılması icazəsi və təminatçı düzəlişləri operatorla təsdiqlənməlidir; tətbiq QMİ tərəfindən təsdiqləndiyini iddia etmir.\n\nDəstəyin cavab müddətinə zəmanət verilmir."
+          }
+        }
+      }
+    },
+    "%@ · %lld:%lld" : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral numeric/reference format. Preserve all format arguments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld:%lld"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld:%lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld:%lld"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld:%lld"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral numeric/reference format. Preserve all format arguments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld." : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral numeric/reference format. Preserve all format arguments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        }
+      }
+    },
+    "%lld. %@" : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral numeric/reference format. Preserve all format arguments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. %@"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. %@"
+          }
+        }
+      }
+    },
+    "5" : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral numeric/reference format. Preserve all format arguments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
+          }
+        }
+      }
+    },
+    "%lld°" : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral compass bearing. Preserve the numeric argument and degree sign.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld°"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld°"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld°"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld°"
           }
         }
       }

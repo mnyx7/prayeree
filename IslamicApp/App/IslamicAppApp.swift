@@ -37,6 +37,7 @@ struct IslamicAppApp: App {
                 .environment(\.locale, LocalizationManager.locale)
                 .environment(\.layoutDirection, LocalizationManager.isRightToLeft ? .rightToLeft : .leftToRight)
                 .onChange(of: appLanguage) { _, _ in
+                    appStore.send(.cityLanguageChanged)
                     appStore.send(.notificationPreferencesChanged)
                 }
                 .onChange(of: scenePhase) { _, phase in

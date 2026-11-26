@@ -19,7 +19,7 @@ struct CachedDataBanner: View {
                     .font(AppTypography.caption.weight(.semibold))
                     .foregroundStyle(AppColor.textPrimary)
                 if let lastUpdated {
-                    Text(LocalizedKey.Common.lastUpdated(DateFormatterFactory.shortTime().string(from: lastUpdated)))
+                    Text(LocalizedKey.Common.lastUpdated(DateFormatterFactory.shortTime(locale: LocalizationManager.locale).string(from: lastUpdated)))
                         .font(AppTypography.caption2)
                         .foregroundStyle(AppColor.textSecondary)
                 }

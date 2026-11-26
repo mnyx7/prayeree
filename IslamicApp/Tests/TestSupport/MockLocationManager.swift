@@ -15,6 +15,7 @@ final class MockLocationManager: LocationManaging {
     var stubbedCoordinates: Coordinates?
     var stubbedCity: City?
     var stubbedError: Error?
+    var localize: ((City, Locale) async throws -> City)?
     var stubbedSearchResults: [City] = []
 
     private(set) var requestedAuthorization = false
@@ -35,6 +36,12 @@ final class MockLocationManager: LocationManaging {
     func reverseGeocodedCity(for coordinates: Coordinates) async throws -> City? {
         if let stubbedError { throw stubbedError }
         return stubbedCity
+    }
+
+    func localizedCity(_ city: City, locale: Locale) async throws -> City {
+        if let localize { return try await localize(city, locale) }
+        if let stubbedError { throw stubbedError }
+        return stubbedCity ?? city
     }
 
     func searchCities(matching query: String) async throws -> [City] {

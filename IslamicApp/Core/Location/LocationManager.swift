@@ -95,23 +95,55 @@ final class LocationManager: NSObject, LocationManaging {
 
     func reverseGeocodedCity(for coordinates: Coordinates) async throws -> City? {
         let location = CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude)
-        let placemarks = try? await geocoder.reverseGeocodeLocation(location)
+        let placemarks = try? await geocoder.reverseGeocodeLocation(location, preferredLocale: LocalizationManager.locale)
         guard let placemark = placemarks?.first else {
             throw LocationError.reverseGeocodingFailed
         }
-        return Self.city(from: placemark, coordinates: coordinates)
+        guard let city = Self.city(from: placemark, coordinates: coordinates) else { return nil }
+        return try await localizedCity(city, locale: LocalizationManager.locale)
     }
 
     func searchCities(matching query: String) async throws -> [City] {
         guard !query.trimmingCharacters(in: .whitespaces).isEmpty else { return [] }
-        guard let placemarks = try? await geocoder.geocodeAddressString(query) else {
+        guard let placemarks = try? await geocoder.geocodeAddressString(query, in: nil, preferredLocale: LocalizationManager.locale) else {
             throw LocationError.citySearchFailed
         }
-        return placemarks.compactMap { placemark -> City? in
-            guard let location = placemark.location else { return nil }
-            let coordinates = Coordinates(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
-            return Self.city(from: placemark, coordinates: coordinates)
+        let locale = LocalizationManager.locale
+        var cities: [City] = []
+        for placemark in placemarks {
+            guard let location = placemark.location,
+                  let city = Self.city(from: placemark, coordinates: Coordinates(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)) else { continue }
+            cities.append(try await localizedCity(city, locale: locale))
         }
+        return City.removingDuplicates(cities)
+    }
+
+    func localizedCity(_ city: City, locale: Locale) async throws -> City {
+        if city.canonicalPlaceID != nil, city.localizedNames?[locale.identifier] != nil { return city }
+        // A separate geocoder avoids cancelling the user's in-progress search.
+        let resolver = CLGeocoder()
+        let location = CLLocation(latitude: city.coordinates.latitude, longitude: city.coordinates.longitude)
+        let canonical: String
+        if let existing = city.canonicalPlaceID {
+            canonical = existing
+        } else {
+            guard let place = try await resolver.reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "en_US")).first,
+                  let locality = place.locality ?? place.administrativeArea,
+                  let country = place.isoCountryCode,
+                  country.uppercased() == city.countryCode.uppercased() else { throw LocationError.reverseGeocodingFailed }
+            // Country + administrative areas distinguish cities sharing a name.
+            canonical = [country, place.administrativeArea ?? "", place.subAdministrativeArea ?? "", locality]
+                .map { $0.lowercased() }.joined(separator: "|")
+        }
+        try Task.checkCancellation()
+        guard let place = try await resolver.reverseGeocodeLocation(location, preferredLocale: locale).first,
+              let name = place.locality ?? place.administrativeArea,
+              place.isoCountryCode?.uppercased() == city.countryCode.uppercased() else { throw LocationError.reverseGeocodingFailed }
+        var names = city.localizedNames ?? [:]
+        names[locale.identifier] = name
+        return City(id: canonical, name: name, countryCode: city.countryCode,
+                    coordinates: city.coordinates, timeZoneIdentifier: city.timeZoneIdentifier,
+                    canonicalPlaceID: canonical, localizedNames: names)
     }
 
     private static func city(from placemark: CLPlacemark, coordinates: Coordinates) -> City? {
@@ -120,9 +152,7 @@ final class LocationManager: NSObject, LocationManaging {
             return nil
         }
         let timeZoneIdentifier = placemark.timeZone?.identifier ?? TimeZone.current.identifier
-        let slug = "\(countryCode)-\(cityName)"
-            .lowercased()
-            .replacingOccurrences(of: " ", with: "-")
+        let slug = City(id: "", name: cityName, countryCode: countryCode, coordinates: coordinates, timeZoneIdentifier: timeZoneIdentifier).placeKey
         return City(
             id: slug,
             name: cityName,

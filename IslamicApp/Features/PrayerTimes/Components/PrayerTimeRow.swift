@@ -18,7 +18,7 @@ struct PrayerTimeRow: View {
                 .font(.body.weight(isNext ? .semibold : .regular))
                 .foregroundStyle(AppColor.textPrimary)
             Spacer()
-            Text(DateFormatterFactory.shortTime(timeZone: timeZone).string(from: prayerTime.date))
+            Text(DateFormatterFactory.shortTime(locale: LocalizationManager.locale, timeZone: timeZone).string(from: prayerTime.date))
                 .font(.body.weight(isNext ? .semibold : .regular))
                 .foregroundStyle(isNext ? AppColor.textPrimary : AppColor.textSecondary)
         }
@@ -41,7 +41,7 @@ struct SunriseTimeRow: View {
                 .font(.body)
                 .foregroundStyle(AppColor.textPrimary)
             Spacer()
-            Text(DateFormatterFactory.shortTime(timeZone: timeZone).string(from: date))
+            Text(DateFormatterFactory.shortTime(locale: LocalizationManager.locale, timeZone: timeZone).string(from: date))
                 .font(.body)
                 .foregroundStyle(AppColor.textSecondary)
         }

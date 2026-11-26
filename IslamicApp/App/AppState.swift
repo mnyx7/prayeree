@@ -71,3 +71,13 @@ extension AppState: Codable {
         try container.encode(prayerAdjustment, forKey: .prayerAdjustment)
     }
 }
+
+// Resolve the prayer location consistently across the app and widget publisher.
+extension AppState {
+    var prayerTimeZoneIdentifier: String {
+        if calculationMethod == .qmiMinber { return "Asia/Baku" }
+        if case .manual(_, let city) = locationSourceMode { return city.timeZoneIdentifier }
+        if let city = selectedCity, city.coordinates == resolvedCoordinates { return city.timeZoneIdentifier }
+        return TimeZone.current.identifier
+    }
+}

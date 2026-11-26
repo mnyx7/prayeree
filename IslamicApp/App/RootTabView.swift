@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct RootTabView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
     let appStore: AppStore
     let environment: AppEnvironment
     @State private var selectedTab = 0
@@ -75,6 +77,12 @@ struct RootTabView: View {
             SettingsView(store: settingsStore)
                 .tag(3)
                 .tabItem { Label(LocalizedKey.Settings.tabTitle, systemImage: "gearshape") }
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { prayerTimesStore.send(.appBecameActive) }
+        }
+        .onChange(of: locale.identifier, initial: true) { _, _ in
+            quranStore.send(.languageChanged(locale.language.languageCode?.identifier ?? "en"))
         }
         .onOpenURL { url in
             guard let route = WidgetRoute(url: url) else { return }

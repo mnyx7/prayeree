@@ -84,6 +84,11 @@ enum LocalizedKey {
     }
 
     enum PrayerTimes {
+        static var minberLoadFailed: LocalizedStringResource { LocalizedStringResource("prayer_times.minber_load_failed", defaultValue: "Minber couldn’t provide timetable data to the app. Try again later, or view the timetable on Minber’s website.", table: "Localizable", locale: LocalizationManager.locale) }
+        static var viewMinberTimetable: LocalizedStringResource { LocalizedStringResource("prayer_times.view_minber_timetable", defaultValue: "View Minber timetable", table: "Localizable", locale: LocalizationManager.locale) }
+
+        static var manualAdjustmentsNotice: LocalizedStringResource { LocalizedStringResource("prayer_times.manual_adjustments_notice", defaultValue: "Manual adjustments are on. Times and notifications follow your adjustments.", table: "Localizable", locale: LocalizationManager.locale) }
+
         static var sunriseNotificationBody: LocalizedStringResource { LocalizedStringResource("prayer_times.sunrise_notification_body", defaultValue: "The sun is rising in your selected location.", table: "Localizable", locale: LocalizationManager.locale) }
         static var sunrise: LocalizedStringResource { LocalizedStringResource("prayer_times.sunrise", defaultValue: "Sunrise", table: "Localizable", locale: LocalizationManager.locale) }
         static var calculatedLocally: LocalizedStringResource { LocalizedStringResource("prayer_times.calculated_locally", defaultValue: "Calculated on your device using your prayer settings", table: "Localizable", locale: LocalizationManager.locale) }

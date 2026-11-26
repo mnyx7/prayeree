@@ -30,11 +30,15 @@ final class AppStore {
     private static let rollingWindowDays = 7
     private static let dailyAyahReminderTime = DateComponents(hour: 8, minute: 0)
 
+    private var cityLocalizationTask: Task<Void, Never>?
+    private var cityLocalizationGeneration = UUID()
+    private var cityLocalizationLocale: String?
     private var rescheduleTask: Task<Void, Never>?
 
     enum Action: Sendable {
         case favoriteCityToggled(City)
         case favoriteCitiesReordered([City])
+        case cityLanguageChanged
         case appLaunched
         case locationSourceModeChanged(LocationSourceMode)
         case coordinatesResolved(Coordinates)
@@ -56,24 +60,25 @@ final class AppStore {
             service: PrayerTimesService(apiClient: environment.apiClient),
             cacheStore: environment.cacheStore
         )
-        self.favoriteCities = environment.preferencesStore.value(for: "prayerTimes.favoriteCities", as: [City].self) ?? []
-        self.recentCities = environment.preferencesStore.value(for: "prayerTimes.recentCities", as: [City].self) ?? []
+        self.favoriteCities = City.removingDuplicates(environment.preferencesStore.value(for: "prayerTimes.favoriteCities", as: [City].self) ?? [])
+        self.recentCities = City.removingDuplicates(environment.preferencesStore.value(for: "prayerTimes.recentCities", as: [City].self) ?? [])
         self.state = environment.preferencesStore.value(for: Self.storageKey, as: AppState.self) ?? .initial
         if environment.preferencesStore.value(for: "cities.sharedFavorites.v1", as: Bool.self) != true {
             if case .manual(_, let city) = state.locationSourceMode,
-               !favoriteCities.contains(where: { $0.id == city.id }) {
+               !favoriteCities.contains(where: { $0.representsSameCity(as: city) }) {
                 favoriteCities.append(city)
                 persistCities()
             }
             environment.preferencesStore.setValue(true, for: "cities.sharedFavorites.v1")
         }
+        persistCities()
     }
 
     func send(_ action: Action) {
         switch action {
         case .favoriteCityToggled(let city):
-            if favoriteCities.contains(where: { $0.id == city.id }) {
-                favoriteCities.removeAll { $0.id == city.id }
+            if favoriteCities.contains(where: { $0.representsSameCity(as: city) }) {
+                favoriteCities.removeAll { $0.representsSameCity(as: city) }
             } else {
                 favoriteCities.append(city)
             }
@@ -84,14 +89,18 @@ final class AppStore {
             favoriteCities = cities
             persistCities()
 
+        case .cityLanguageChanged:
+            refreshCityNames()
+
         case .appLaunched:
+            refreshCityNames()
             environment.widgetPublisher?.publishPrayers(state: state)
             Task { await refreshNotificationAuthorizationStatus() }
 
         case .locationSourceModeChanged(let mode):
             guard state.locationSourceMode != mode else {
                 if case .manual(_, let city) = mode,
-                   !favoriteCities.contains(where: { $0.id == city.id }) {
+                   !favoriteCities.contains(where: { $0.representsSameCity(as: city) }) {
                     favoriteCities.append(city)
                     persistCities()
                 }
@@ -105,8 +114,8 @@ final class AppStore {
                 state.selectedCountry = country
                 state.selectedCity = city
                 state.resolvedCoordinates = city.coordinates
-                if !favoriteCities.contains(where: { $0.id == city.id }) { favoriteCities.append(city) }
-                recentCities.removeAll { $0.id == city.id }
+                if !favoriteCities.contains(where: { $0.representsSameCity(as: city) }) { favoriteCities.append(city) }
+                recentCities.removeAll { $0.representsSameCity(as: city) }
                 recentCities.insert(city, at: 0)
                 recentCities = Array(recentCities.prefix(5))
                 persistCities()
@@ -118,15 +127,20 @@ final class AppStore {
             guard case .automatic = state.locationSourceMode else { return }
             state.selectedCity = city
             state.selectedCountry = Country(code: city.countryCode)
-            recentCities.removeAll { $0.id == city.id }
+            recentCities.removeAll { $0.representsSameCity(as: city) }
             recentCities.insert(city, at: 0)
             recentCities = Array(recentCities.prefix(5))
             persistCities()
             persist()
             environment.widgetPublisher?.publishPrayers(state: state)
-            if state.calculationMethod == .qmiMinber { rescheduleNotificationsIfNeeded() }
+            rescheduleNotificationsIfNeeded()
 
         case .coordinatesResolved(let coordinates):
+            if case .automatic = state.locationSourceMode,
+               state.selectedCity?.coordinates != coordinates {
+                state.selectedCity = nil
+                state.selectedCountry = nil
+            }
             state.resolvedCoordinates = coordinates
             persist()
             rescheduleNotificationsIfNeeded()
@@ -148,7 +162,7 @@ final class AppStore {
         case .prayerAdjustmentChanged(let adjustment):
             state.prayerAdjustment = adjustment
             persist()
-            rescheduleNotificationsIfNeeded()
+            rescheduleNotificationsIfNeeded(usingSavedMinberTimesOnly: true)
 
         case .notificationAuthorizationStatusChanged(let status):
             state.notificationAuthorizationStatus = status
@@ -159,6 +173,43 @@ final class AppStore {
         case .notificationPreferencesChanged:
             rescheduleNotificationsIfNeeded()
         }
+    }
+
+    /// Refresh sequentially to respect geocoder limits. Apply to current lists so
+    /// removals, reordering, and city changes during a lookup are never undone.
+    @discardableResult
+    func refreshCityNames() -> Task<Void, Never>? {
+        let locale = LocalizationManager.locale
+        if cityLocalizationTask != nil, cityLocalizationLocale == locale.identifier { return cityLocalizationTask }
+        cityLocalizationTask?.cancel()
+        cityLocalizationLocale = locale.identifier
+        let generation = UUID()
+        cityLocalizationGeneration = generation
+        cityLocalizationTask = Task { [weak self] in
+            guard let self else { return }
+            defer {
+                if self.cityLocalizationGeneration == generation { self.cityLocalizationTask = nil }
+            }
+            let cities = City.removingDuplicates(([self.state.selectedCity].compactMap { $0 }) + self.favoriteCities + self.recentCities)
+            for city in cities {
+                guard !Task.isCancelled else { return }
+                guard let localized = try? await self.environment.locationManager.localizedCity(city, locale: locale) else { continue }
+                guard !Task.isCancelled, LocalizationManager.locale.identifier == locale.identifier else { return }
+                func updated(_ value: City) -> City {
+                    value.representsSameCity(as: city) ? value.applyingLabels(from: localized) : value
+                }
+                self.favoriteCities = City.removingDuplicates(self.favoriteCities.map(updated))
+                self.recentCities = City.removingDuplicates(self.recentCities.map(updated))
+                if let selected = self.state.selectedCity { self.state.selectedCity = updated(selected) }
+                if case .manual(let country, let selected) = self.state.locationSourceMode {
+                    self.state.locationSourceMode = .manual(country: country, city: updated(selected))
+                }
+                self.persistCities()
+                self.persist()
+            }
+            self.environment.widgetPublisher?.publishPrayers(state: self.state)
+        }
+        return cityLocalizationTask
     }
 
     private func refreshNotificationAuthorizationStatus() async {
@@ -182,7 +233,7 @@ final class AppStore {
     /// Safe to call repeatedly — cancels any in-flight reschedule first, and
     /// PrayerNotificationScheduler.reschedule itself cancels-and-replaces
     /// existing requests, so this never produces duplicates.
-    private func rescheduleNotificationsIfNeeded() {
+    private func rescheduleNotificationsIfNeeded(usingSavedMinberTimesOnly: Bool = false) {
         environment.widgetPublisher?.publishPrayers(state: state)
         rescheduleTask?.cancel()
         guard [.authorized, .provisional, .ephemeral].contains(state.notificationAuthorizationStatus) else {
@@ -197,12 +248,7 @@ final class AppStore {
         }
         let coordinates = state.resolvedCoordinates
 
-        let timeZoneIdentifier: String
-        if case .manual(_, let city) = state.locationSourceMode {
-            timeZoneIdentifier = city.timeZoneIdentifier
-        } else {
-            timeZoneIdentifier = TimeZone.current.identifier
-        }
+        let timeZoneIdentifier = state.prayerTimeZoneIdentifier
         let calculationMethod = state.calculationMethod
         let timetableCity = state.selectedCity
         let madhab = state.madhab
@@ -234,7 +280,8 @@ final class AppStore {
                         madhab: madhab,
                         adjustment: adjustment,
                         timeZoneIdentifier: timeZoneIdentifier,
-                        city: timetableCity
+                        city: timetableCity,
+                        usingSavedMinberTimesOnly: usingSavedMinberTimesOnly
                     ) {
                         prayerTimesByDate.append(prayerTimes)
                         if calculationMethod == .qmiMinber { self.environment.widgetPublisher?.publishPrayerTimes(prayerTimes) }
@@ -292,12 +339,13 @@ final class AppStore {
         madhab: MadhabOption,
         adjustment: PrayerAdjustment,
         timeZoneIdentifier: String,
-        city: City?
+        city: City?,
+        usingSavedMinberTimesOnly: Bool = false
     ) async -> PrayerTimes? {
-        if let local = LocalPrayerTimesCalculator.calculate(dateComponents: dateComponents,
-            coordinates: coordinates, calculationMethod: calculationMethod, madhab: madhab,
-            adjustment: adjustment, timeZoneIdentifier: timeZoneIdentifier) {
-            return local
+        if calculationMethod == .qmiMinber, usingSavedMinberTimesOnly {
+            return await prayerTimesRepository.savedMinberPrayerTimes(
+                dateComponents: dateComponents, coordinates: coordinates,
+                madhab: madhab, adjustment: adjustment, city: city)
         }
         var best: PrayerTimes?
         let stream = prayerTimesRepository.prayerTimes(

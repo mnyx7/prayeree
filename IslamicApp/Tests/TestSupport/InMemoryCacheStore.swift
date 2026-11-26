@@ -20,7 +20,11 @@ actor InMemoryCacheStore: CacheStore {
     }
 
     func save<Value: Codable & Sendable>(_ value: Value, for key: CacheKey) async {
-        let cached = CachedValue(value: value, fetchedAt: Date())
+        await save(value, for: key, fetchedAt: Date())
+    }
+
+    func save<Value: Codable & Sendable>(_ value: Value, for key: CacheKey, fetchedAt: Date) async {
+        let cached = CachedValue(value: value, fetchedAt: fetchedAt)
         guard let data = try? encoder.encode(cached) else { return }
         storage[key] = data
     }

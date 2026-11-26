@@ -6,7 +6,7 @@ A native SwiftUI app for prayer times, Qibla direction, and Quran reading, creat
 
 ## Features
 
-- **Prayer times:** five daily prayers, sunrise, Hijri date, countdown, date picker, automatic or manual location, favorite cities, calculation methods, madhab, and minute adjustments. Adhan Swift provides immediate on-device calculations while AlAdhan requests refresh data. The optional QMİ/Minber source uses published city timetables instead.
+- **Prayer times:** five daily prayers, sunrise, Hijri date, countdown, date picker, automatic or manual location, favorite cities, calculation methods, madhab, and minute adjustments. Adhan Swift provides the authoritative on-device schedule for calculated methods so the screen, widgets, and reminders agree. AlAdhan is a fallback when local calculation is unavailable. The optional QMİ/Minber source uses published city timetables instead.
 - **Qibla:** locally calculated bearing, live compass, permission handling, calibration guidance, and a numeric fallback on devices without a compass.
 - **Quran:** surah and ayah selection, translations with native search, adjustable reading preferences, copy/share feedback, and a daily ayah fixed to the local calendar day.
 - **Reading progress:** automatically saves the visible ayah for each surah. Continue reading opens the latest saved surah and verse after relaunch.

@@ -51,6 +51,7 @@ final class QuranStore {
         case dailyAyahRefreshRequested
         case readingProgressChanged
         case screenAppeared
+        case languageChanged(String)
         case surahPickerTapped
         case surahSelected(Surah)
         case ayahPickerTapped
@@ -79,7 +80,7 @@ final class QuranStore {
     private var dailyRequestDate = Date()
     private let repository: any QuranRepositoryProtocol
     private let preferencesStore: any PreferencesStore
-    let languageCode: String
+    private(set) var languageCode: String
 
     private var surahsTask: Task<Void, Never>?
     private var ayahsTask: Task<Void, Never>?
@@ -90,7 +91,7 @@ final class QuranStore {
     private static let recentSurahsKey = "quran.recentSurahs"
     private static let maxRecents = 5
 
-    init(repository: any QuranRepositoryProtocol, preferencesStore: any PreferencesStore, locale: Locale = .current, widgetPublisher: AppWidgetPublisher? = nil) {
+    init(repository: any QuranRepositoryProtocol, preferencesStore: any PreferencesStore, locale: Locale = LocalizationManager.locale, widgetPublisher: AppWidgetPublisher? = nil) {
         self.widgetPublisher = widgetPublisher
         self.repository = repository
         self.preferencesStore = preferencesStore
@@ -147,6 +148,23 @@ final class QuranStore {
             refreshReadingProgress()
             loadDailyAyah()
 
+        case .languageChanged(let code):
+            guard code != languageCode else { return }
+            languageCode = code
+            surahsTask?.cancel()
+            ayahsTask?.cancel()
+            dailyAyahTask?.cancel()
+            state.surahs = []
+            state.availableAyahs = []
+            state.selectedAyah = nil
+            state.dailyAyah = nil
+            state.errorMessage = nil
+            state.loadingState = .loading
+            widgetPublisher?.publishQuranPreferences(translation: state.selectedTranslation, languageCode: code)
+            loadSurahsIfNeeded(force: true)
+            if state.selectedSurah != nil { loadAyahs() }
+            loadDailyAyah()
+
         case .screenAppeared:
             refreshReadingProgress()
             if state.surahs.isEmpty { state.loadingState = .loading }
@@ -199,6 +217,13 @@ final class QuranStore {
         case .surahsLoaded(let result):
             if let surahs = result.value {
                 state.surahs = surahs
+                if let selected = state.selectedSurah,
+                   let localized = surahs.first(where: { $0.id == selected.id }) {
+                    state.selectedSurah = localized
+                }
+                state.recentSurahs = state.recentSurahs.map { saved in
+                    surahs.first(where: { $0.id == saved.id }) ?? saved
+                }
                 fulfillWidgetAyahRequest()
                 state.freshness = result.freshness
                 state.lastUpdated = result.freshness.lastUpdated

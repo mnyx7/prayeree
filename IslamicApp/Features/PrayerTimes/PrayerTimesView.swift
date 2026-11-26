@@ -18,13 +18,19 @@ struct PrayerTimesView: View {
                         CachedDataBanner(lastUpdated: store.state.lastUpdated)
                     }
 
+                    if store.state.prayerTimes != nil, let message = store.state.errorMessage {
+                        Label(message, systemImage: "location.slash")
+                            .font(.caption)
+                            .foregroundStyle(AppColor.textSecondary)
+                    }
+
                     if case .calculated = store.state.freshness {
                         Label(String(localized: LocalizedKey.PrayerTimes.calculatedLocally), systemImage: "checkmark.shield")
                             .font(.caption).foregroundStyle(AppColor.textSecondary)
                     }
 
                     PrayerSummaryCard(
-                        cityName: store.selectedCity?.name ?? String(localized: LocalizedKey.Common.useCurrentLocation),
+                        cityName: store.selectedCity?.displayName ?? String(localized: LocalizedKey.Common.useCurrentLocation),
                         selectedDate: store.state.selectedDate,
                         hijriDate: store.state.prayerTimes?.hijriDate,
                         nextPrayer: store.state.nextPrayer,
@@ -41,9 +47,21 @@ struct PrayerTimesView: View {
                     )
 
                     prayerListContent
+
+                    if store.state.prayerTimes != nil, store.hasManualAdjustments {
+                        Label {
+                            Text(LocalizedKey.PrayerTimes.manualAdjustmentsNotice)
+                        } icon: {
+                            Image(systemName: "slider.horizontal.3")
+                        }
+                        .font(.caption)
+                        .foregroundStyle(AppColor.textSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
                 .padding()
             }
+            .environment(\.timeZone, TimeZone(identifier: store.prayerTimeZoneIdentifier) ?? .current)
             .background(AppColor.backgroundPrimary)
             .refreshable {
                 store.send(.refreshRequested)
@@ -82,8 +100,18 @@ struct PrayerTimesView: View {
             ProgressView()
                 .padding(.top, 40)
         } else if let errorMessage = store.state.errorMessage {
-            AppErrorState(message: errorMessage) {
-                store.send(.retryTapped)
+            VStack(spacing: AppSpacing.small) {
+                AppErrorState(message: errorMessage) {
+                    store.send(.retryTapped)
+                }
+                if store.isUsingMinber {
+                    Link(destination: URL(string: "https://namaz.minber.az/")!) {
+                        Label { Text(LocalizedKey.PrayerTimes.viewMinberTimetable) } icon: {
+                            Image(systemName: "arrow.up.right.square")
+                        }
+                    }
+                    .font(.subheadline)
+                }
             }
         } else {
             AppEmptyState(

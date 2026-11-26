@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA1000000000000000000001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FA1000000000000000000002 /* InfoPlist.xcstrings */; };
 		013C7459C4723E0CFDD15C40 /* PrayerTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA844AFFBF8C6EE6879D8650 /* PrayerTime.swift */; };
 		01BB59957D1BA100345433C2 /* Coordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D01F96E1E34DF029B877FA /* Coordinates.swift */; };
 		020747C0A318E68585C2322D /* QiblaDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51FAF8EC01CAF7D55E9C1254 /* QiblaDirection.swift */; };
@@ -200,6 +201,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		FA1000000000000000000002 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		0217DC53F3155DE82A984686 /* CompassManaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassManaging.swift; sourceTree = "<group>"; };
 		02DA1B7ABEE9B28E24EFF8F6 /* Collection+Safe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+Safe.swift"; sourceTree = "<group>"; };
 		048436E7BDCC20A51396A3C0 /* IslamicApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IslamicApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -461,6 +463,7 @@
 				A66666666666666666666666 /* Adhan-LICENSE.txt */,
 				499E401DAAFB0E8BA3133D2F /* Assets.xcassets */,
 				7E064C34809C463BC732C3D5 /* Localizable.xcstrings */,
+				FA1000000000000000000002 /* InfoPlist.xcstrings */,
 				E6335FCBDD768B07B5460D53 /* PreviewContent */,
 			);
 			path = Resources;
@@ -917,6 +920,7 @@
 				16BA0428A85AA75DFF79E7AE /* Assets.xcassets in Resources */,
 				A55555555555555555555555 /* Adhan-LICENSE.txt in Resources */,
 				3F5D037C2D1F37DA40B94135 /* Localizable.xcstrings in Resources */,
+				FA1000000000000000000001 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

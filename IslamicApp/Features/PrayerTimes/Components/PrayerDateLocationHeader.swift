@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct PrayerDateLocationHeader: View {
+    @Environment(\.timeZone) private var timeZone
     let cityName: String
     let gregorianDate: Date
     let hijriDate: HijriDate?
@@ -25,7 +26,7 @@ struct PrayerDateLocationHeader: View {
 
             Button(action: onDateTapped) {
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(DateFormatterFactory.gregorianMediumDate().string(from: gregorianDate))
+                    Text(gregorianDisplayText)
                         .font(.subheadline)
                     if let hijriDate {
                         Text(hijriDisplayText(hijriDate))
@@ -36,6 +37,11 @@ struct PrayerDateLocationHeader: View {
             }
         }
         .buttonStyle(.plain)
+    }
+
+    private var gregorianDisplayText: String {
+        DateFormatterFactory.gregorianMediumDate(locale: LocalizationManager.locale, timeZone: timeZone)
+            .string(from: gregorianDate)
     }
 
     private func hijriDisplayText(_ date: HijriDate) -> String {

@@ -122,7 +122,7 @@ struct CitySelectorSheet: View {
     }
     private func cityLabel(_ city: City) -> some View {
         HStack {
-            Text(city.name)
+            Text(city.displayName)
             Spacer()
             if city.id == selectedCityID {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(AppColor.accent)

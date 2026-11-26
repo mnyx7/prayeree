@@ -27,6 +27,7 @@ final class QuranReaderStore {
     enum Action: Sendable {
         case startReadingHere
         case screenAppeared
+        case languageChanged(String)
         case ayahsLoaded(QuranRepositoryResult<[Ayah]>)
         case fontScaleChanged(Double)
         case readingModeChanged(QuranReadingMode)
@@ -44,7 +45,7 @@ final class QuranReaderStore {
     private let repository: any QuranRepositoryProtocol
     private let preferencesStore: any PreferencesStore
     private let widgetPublisher: AppWidgetPublisher?
-    private let languageCode: String
+    private var languageCode: String
     private var loadTask: Task<Void, Never>?
     private(set) var savesReadingProgress: Bool
     let initialAyahNumber: Int
@@ -94,6 +95,11 @@ final class QuranReaderStore {
         case .startReadingHere:
             savesReadingProgress = true
             saveReadingPosition(state.currentReadingPosition ?? initialAyahNumber)
+
+        case .languageChanged(let code):
+            guard languageCode != code else { return }
+            languageCode = code
+            loadAyahs()
 
         case .screenAppeared:
             loadAyahs()

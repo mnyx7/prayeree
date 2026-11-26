@@ -49,9 +49,9 @@ struct LocationModePicker: View {
             .pickerStyle(.segmented)
 
             if isAutomatic && !isChoosingManual {
-                LabeledContent(String(localized: LocalizedKey.Settings.currentCity), value: selectedCity?.name ?? String(localized: LocalizedKey.Settings.detecting))
+                LabeledContent(String(localized: LocalizedKey.Settings.currentCity), value: selectedCity?.displayName ?? String(localized: LocalizedKey.Settings.detecting))
             } else {
-                LabeledContent(String(localized: LocalizedKey.Settings.selectedCity), value: selectedCity?.name ?? String(localized: LocalizedKey.Settings.none))
+                LabeledContent(String(localized: LocalizedKey.Settings.selectedCity), value: selectedCity?.displayName ?? String(localized: LocalizedKey.Settings.none))
 
                 TextField(String(localized: LocalizedKey.PrayerTimes.searchForCity), text: Binding(get: { citySearchQuery }, set: onQueryChanged))
 
@@ -74,7 +74,7 @@ struct LocationModePicker: View {
                     ForEach(favoriteCities) { city in
                         cityRow(city)
                     }
-                    ForEach(recentCities.filter { city in !favoriteCities.contains(where: { $0.id == city.id }) }) { city in
+                    ForEach(recentCities.filter { city in !favoriteCities.contains(where: { $0.representsSameCity(as: city) }) }) { city in
                         cityRow(city)
                     }
                 }
@@ -88,9 +88,9 @@ struct LocationModePicker: View {
         HStack {
             Button { onCitySelected(city) } label: {
                 HStack {
-                    Text(city.name)
+                    Text(city.displayName)
                     Spacer()
-                    if city.id == selectedCity?.id {
+                    if selectedCity.map({ city.representsSameCity(as: $0) }) == true {
                         Image(systemName: "checkmark.circle.fill").foregroundStyle(AppColor.accent)
                     }
                 }
@@ -98,7 +98,7 @@ struct LocationModePicker: View {
             }
             .buttonStyle(.plain)
             Button { onFavoriteToggled(city) } label: {
-                Image(systemName: favoriteCities.contains(where: { $0.id == city.id }) ? "star.fill" : "star")
+                Image(systemName: favoriteCities.contains(where: { $0.representsSameCity(as: city) }) ? "star.fill" : "star")
                     .foregroundStyle(AppColor.accent)
             }
             .buttonStyle(.borderless)

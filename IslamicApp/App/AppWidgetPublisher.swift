@@ -28,15 +28,12 @@ final class AppWidgetPublisher {
         let existing = store.read("quranPreferences", as: WidgetQuranPreferences.self)
         let name = existing.flatMap { $0.translationID == id ? $0.translationName : nil }
             ?? (id == 20 ? "Saheeh International" : "")
-        publishQuranPreferences(translation: QuranTranslation(id: id, languageCode: "", name: name), languageCode: Locale.current.language.languageCode?.identifier ?? "en")
+        publishQuranPreferences(translation: QuranTranslation(id: id, languageCode: "", name: name), languageCode: LocalizationManager.locale.language.languageCode?.identifier ?? "en")
     }
 
     func publishPrayers(state: AppState, now: Date = Date()) {
         guard let coordinates = state.resolvedCoordinates else { return }
-        let zone: String
-        if state.calculationMethod == .qmiMinber { zone = "Asia/Baku" }
-        else if case .manual(_, let city) = state.locationSourceMode { zone = city.timeZoneIdentifier }
-        else { zone = TimeZone.current.identifier }
+        let zone = state.prayerTimeZoneIdentifier
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: zone) ?? .current
         let days = (0..<7).compactMap { offset -> WidgetPrayerDay? in
@@ -44,7 +41,7 @@ final class AppWidgetPublisher {
                   let times = LocalPrayerTimesCalculator.calculate(dateComponents: calendar.dateComponents([.year, .month, .day], from: date), coordinates: coordinates, calculationMethod: state.calculationMethod, madhab: state.madhab, adjustment: state.prayerAdjustment, timeZoneIdentifier: zone) else { return nil }
             return WidgetPrayerDay(date: times.date, prayers: times.times.map { WidgetPrayer(name: $0.name.rawValue, date: $0.date) })
         }
-        let snapshot = WidgetPrayerSnapshot(cityName: state.selectedCity?.name ?? String(localized: "widget.current_location", defaultValue: "Current location", locale: LocalizationManager.locale), timeZoneIdentifier: zone, days: days)
+        let snapshot = WidgetPrayerSnapshot(cityName: state.selectedCity?.displayName ?? String(localized: LocalizedStringResource("widget.current_location", defaultValue: "Current location", locale: LocalizationManager.locale)), timeZoneIdentifier: zone, days: days)
         if store.write(snapshot, named: "prayers") { reload(CompanionWidgets.prayerKind) }
     }
 

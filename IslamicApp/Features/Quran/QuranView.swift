@@ -334,7 +334,7 @@ struct QuranCreditsView: View {
     var body: some View {
         VStack(alignment: .center, spacing: 3) {
             Link("Quran data provided by Quran.Foundation.", destination: URL(string: "https://quran.foundation")!)
-            Text("Translation: " + (translation?.name ?? "Saheeh International"))
+            Text("Translation: \(translation?.name ?? "Saheeh International")")
         }
         .font(.caption2)
         .foregroundStyle(AppColor.textSecondary)
@@ -410,7 +410,7 @@ private struct QuranSearchView: View {
                     }
                 }
                 if chapter == nil && !surahs.isEmpty {
-                    Section(search.isEmpty ? "Browse surahs" : "Surahs") {
+                    Section(LocalizedStringKey(search.isEmpty ? "Browse surahs" : "Surahs")) {
                         ForEach(surahs) { surah in
                             Button { onOpen(surah, nil) } label: {
                                 HStack(spacing: 12) {
@@ -437,7 +437,7 @@ private struct QuranSearchView: View {
                         Button("Try again") { retry += 1 }
                     }
                 } else if !results.isEmpty && (!search.isEmpty || chapter != nil) {
-                    Section("Ayahs · \(chapter?.transliteratedName ?? store.state.selectedSurah?.transliteratedName ?? "Current surah")") {
+                    Section("Ayahs · \(chapter?.transliteratedName ?? store.state.selectedSurah?.transliteratedName ?? String(localized: LocalizedStringResource("Current surah", locale: LocalizationManager.locale)))") {
                         ForEach(results) { ayah in
                             Button {
                                 guard let surah = store.state.surahs.first(where: { $0.id == ayah.surahNumber }) else { return }

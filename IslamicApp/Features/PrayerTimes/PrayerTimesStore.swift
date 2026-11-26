@@ -38,6 +38,7 @@ final class PrayerTimesStore {
 
     enum Action: Sendable {
         case screenAppeared
+        case appBecameActive
         case configurationChanged
         case refreshRequested
         case dateTapped
@@ -72,19 +73,27 @@ final class PrayerTimesStore {
     private var lastLoadDate: DateComponents?
     private var loadTask: Task<Void, Never>?
     private var countdownTask: Task<Void, Never>?
+    private var locationErrorMessage: String?
+    private var followsToday = true
+    private var locationTask: Task<Void, Never>?
+    private var locationGeneration = UUID()
     private var citySearchTask: Task<Void, Never>?
 
     private static let citySearchDebounce: Duration = .milliseconds(400)
 
     var prayerTimeZoneIdentifier: String {
-        if case .manual(_, let city) = locationSourceMode { return city.timeZoneIdentifier }
-        if let city = selectedCity, city.coordinates == resolvedCoordinates { return city.timeZoneIdentifier }
-        return TimeZone.current.identifier
+        appStore.state.prayerTimeZoneIdentifier
     }
 
     var activeCityID: String? {
         if case .manual(_, let city) = locationSourceMode { return city.id }
         return nil
+    }
+
+    var isUsingMinber: Bool { appStore.state.calculationMethod == .qmiMinber }
+
+    var hasManualAdjustments: Bool {
+        PrayerName.allCases.contains { appStore.state.prayerAdjustment.minutes(for: $0) != 0 }
     }
 
     var selectedCity: City? { appStore.state.selectedCity }
@@ -98,7 +107,7 @@ final class PrayerTimesStore {
     struct RefreshTrigger: Equatable {
         let calculationMethod: PrayerCalculationMethod
         let madhab: MadhabOption
-        let adjustment: PrayerAdjustment
+        var adjustment: PrayerAdjustment
         let coordinates: Coordinates?
         let locationMode: LocationSourceMode
         let timetableCity: City?
@@ -149,24 +158,35 @@ final class PrayerTimesStore {
 
     func send(_ action: Action) {
         switch action {
-        case .screenAppeared:
+        case .screenAppeared, .appBecameActive:
             startCountdownIfNeeded()
-            if resolvedCoordinates != nil {
-                load()
-            } else if case .automatic = locationSourceMode {
-                requestCurrentLocation()
-            }
+            if followsToday { state.selectedDate = now() }
+            if resolvedCoordinates != nil, !applyMinberAdjustmentLocally(), !hasCurrentMinberTimetable { load() }
+            if case .automatic = locationSourceMode { requestCurrentLocation() }
 
         case .configurationChanged:
-            if lastLoadTrigger != refreshTrigger { load() }
+            if applyMinberAdjustmentLocally() { return }
+            if lastLoadTrigger != refreshTrigger {
+                let modeChanged = lastLoadTrigger?.locationMode != locationSourceMode
+                if modeChanged, case .manual = locationSourceMode {
+                    locationTask?.cancel()
+                    locationTask = nil
+                    locationErrorMessage = nil
+                }
+                if followsToday { state.selectedDate = now() }
+                load()
+                if modeChanged, case .automatic = locationSourceMode { requestCurrentLocation() }
+            }
 
         case .refreshRequested:
             load(forceRefreshIndicator: true)
+            if case .automatic = locationSourceMode { requestCurrentLocation() }
 
         case .dateTapped:
             state.activeSheet = .datePicker
 
         case .dateSelected(let date):
+            followsToday = prayerCalendar.isDate(date, inSameDayAs: now())
             state.selectedDate = date
             state.activeSheet = nil
             load()
@@ -175,14 +195,17 @@ final class PrayerTimesStore {
             state.activeSheet = .citySelector
 
         case .citySelected(let city):
+            locationErrorMessage = nil
             state.activeSheet = nil
             state.citySearchQuery = ""
             state.citySearchResults = []
             state.selectedCountryForCitySearch = nil
             if activeCityID == city.id {
-                if !favoriteCities.contains(where: { $0.id == city.id }) { appStore.send(.favoriteCityToggled(city)) }
+                if !favoriteCities.contains(where: { $0.representsSameCity(as: city) }) { appStore.send(.favoriteCityToggled(city)) }
                 return
             }
+            locationTask?.cancel()
+            locationTask = nil
             let country = Country(code: city.countryCode)
             appStore.send(.locationSourceModeChanged(.manual(country: country, city: city)))
             load()
@@ -192,10 +215,12 @@ final class PrayerTimesStore {
             requestCurrentLocation()
 
         case .locationResolved(let coordinates):
+            locationErrorMessage = nil
             appStore.send(.coordinatesResolved(coordinates))
             load()
 
         case .locationRequestFailed(let message):
+            locationErrorMessage = message
             // Per spec section C: fall back to the last manual city rather
             // than blocking the screen, but only when we have nothing to show
             // yet — a failure on a later re-request shouldn't wipe an already
@@ -248,6 +273,35 @@ final class PrayerTimesStore {
         }
     }
 
+    private var hasCurrentMinberTimetable: Bool {
+        isUsingMinber && state.prayerTimes != nil && lastLoadTrigger == refreshTrigger
+            && lastLoadDate == prayerCalendar.dateComponents([.year, .month, .day], from: state.selectedDate)
+    }
+
+    /// Keep the displayed timetable when only personal offsets changed.
+    /// Neither the provider nor its validation is involved in this operation.
+    private func applyMinberAdjustmentLocally() -> Bool {
+        guard let previous = lastLoadTrigger,
+              previous.calculationMethod == .qmiMinber,
+              lastLoadDate == prayerCalendar.dateComponents([.year, .month, .day], from: state.selectedDate),
+              let times = state.prayerTimes else { return false }
+        let current = refreshTrigger
+        var adjustmentOnly = previous
+        adjustmentOnly.adjustment = current.adjustment
+        guard adjustmentOnly == current, previous.adjustment != current.adjustment else { return false }
+        loadTask?.cancel()
+        let delta = PrayerAdjustment(minutesByPrayer: Dictionary(uniqueKeysWithValues:
+            PrayerName.allCases.map { ($0, current.adjustment.minutes(for: $0) - previous.adjustment.minutes(for: $0)) }))
+        state.prayerTimes = times.applyingManualAdjustments(delta)
+        lastLoadTrigger = current
+        state.errorMessage = nil
+        state.loadingState = .loaded
+        state.isRefreshing = false
+        if let adjusted = state.prayerTimes { widgetPublisher?.publishPrayerTimes(adjusted) }
+        updateCountdown(now: now())
+        return true
+    }
+
     // MARK: - Loading
 
     private func load(forceRefreshIndicator: Bool = false) {
@@ -259,9 +313,9 @@ final class PrayerTimesStore {
         }
         if forceRefreshIndicator { state.isRefreshing = true }
         if state.prayerTimes == nil { state.loadingState = .loading }
-        state.errorMessage = nil
+        state.errorMessage = locationErrorMessage
 
-        let calendar = Calendar(identifier: .gregorian)
+        let calendar = prayerCalendar
         let dateComponents = calendar.dateComponents([.year, .month, .day], from: state.selectedDate)
         if lastLoadTrigger != refreshTrigger || lastLoadDate != dateComponents {
             state.prayerTimes = nil
@@ -297,7 +351,7 @@ final class PrayerTimesStore {
             state.freshness = result.freshness
             state.lastUpdated = result.freshness.lastUpdated
             state.loadingState = .loaded
-            state.errorMessage = nil
+            state.errorMessage = locationErrorMessage
             updateCountdown(now: now())
         } else {
             state.loadingState = .failed
@@ -308,7 +362,9 @@ final class PrayerTimesStore {
     private func message(for error: NetworkError?) -> String {
         if appStore.state.calculationMethod == .qmiMinber {
             switch error {
-            case .invalidResponse?, .decodingFailed?: return String(localized: LocalizedKey.Settings.minberUnavailable)
+            case .invalidResponse?: return String(localized: LocalizedKey.Settings.minberUnavailable)
+            case .decodingFailed?, .httpStatus(403)?, .httpStatus(429)?:
+                return String(localized: LocalizedKey.PrayerTimes.minberLoadFailed)
             default: break
             }
         }
@@ -347,31 +403,51 @@ final class PrayerTimesStore {
             state.remainingCountdown = next.remaining(from: currentTime)
             return
         }
-        // All of today's prayers have passed. Only auto-advance when the user
-        // is looking at "today" — a deliberately-picked past/future date should
-        // not silently jump forward.
         state.nextPrayer = nil
         state.remainingCountdown = 0
-        guard Calendar.current.isDateInToday(state.selectedDate),
-              let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: prayerTimes.date) else { return }
-        state.selectedDate = tomorrow
-        load()
+        guard followsToday else { return }
+        let calendar = prayerCalendar
+        let today = calendar.startOfDay(for: currentTime)
+        if calendar.startOfDay(for: state.selectedDate) < today {
+            state.selectedDate = currentTime
+            load()
+        } else if calendar.isDate(state.selectedDate, inSameDayAs: currentTime),
+                  let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) {
+            state.selectedDate = tomorrow
+            load()
+        }
     }
 
     // MARK: - Location
 
+    private var prayerCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: prayerTimeZoneIdentifier) ?? .current
+        return calendar
+    }
+
     private func requestCurrentLocation() {
-        Task { [weak self] in
+        guard locationTask == nil else { return }
+        let generation = UUID()
+        locationGeneration = generation
+        locationTask = Task { [weak self] in
             guard let self else { return }
+            defer {
+                if self.locationGeneration == generation { self.locationTask = nil }
+            }
             await self.locationManager.requestWhenInUseAuthorization()
             do {
                 let coordinates = try await self.locationManager.requestCurrentLocation()
-                guard case .automatic = self.locationSourceMode else { return }
+                guard !Task.isCancelled, case .automatic = self.locationSourceMode else { return }
                 self.send(.locationResolved(coordinates))
                 if let city = try? await self.locationManager.reverseGeocodedCity(for: coordinates) {
+                    guard !Task.isCancelled, case .automatic = self.locationSourceMode,
+                          self.resolvedCoordinates == coordinates else { return }
                     self.appStore.send(.cityResolved(city))
+                    self.load()
                 }
             } catch {
+                guard !Task.isCancelled, case .automatic = self.locationSourceMode else { return }
                 self.send(.locationRequestFailed(self.message(forLocation: error)))
             }
         }

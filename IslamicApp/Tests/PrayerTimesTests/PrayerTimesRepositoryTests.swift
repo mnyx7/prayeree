@@ -116,7 +116,7 @@ final class PrayerTimesRepositoryTests: XCTestCase {
         let results = await collectAll(repository.prayerTimes(dateComponents: dateComponents,
             coordinates: coordinates, calculationMethod: .muslimWorldLeague,
             madhab: .hanafi, adjustment: .zero, timeZoneIdentifier: "Europe/London"))
-        XCTAssertEqual(results.count, 2)
+        XCTAssertEqual(results.count, 1)
         XCTAssertEqual(results.first?.prayerTimes?.times.count, 5)
         XCTAssertEqual(results.last?.prayerTimes?.timeZoneIdentifier, "Europe/London")
         if case .calculated = results.last?.freshness {} else { XCTFail("Expected local calculation") }
@@ -132,6 +132,26 @@ final class PrayerTimesRepositoryTests: XCTestCase {
         XCTAssertGreaterThan(try XCTUnwrap(hanafi.time(for: .asr)).date, try XCTUnwrap(standard.time(for: .asr)).date)
         XCTAssertEqual(try XCTUnwrap(hanafi.time(for: .fajr)).date.timeIntervalSince(try XCTUnwrap(standard.time(for: .fajr)).date), 420, accuracy: 1)
     }
+    @MainActor
+    func testCalculatedScheduleIgnoresConflictingRemoteAndLegacyCache() async throws {
+        let (repository, client, _) = makeRepository()
+        client.handler = { _ in self.makeResponse() }
+        // Seed a legacy provider schedule with deliberately different times.
+        _ = await collectAll(repository.prayerTimes(dateComponents: dateComponents,
+            coordinates: coordinates, calculationMethod: .muslimWorldLeague,
+            madhab: .hanafi, adjustment: .zero))
+        let before = client.requestedEndpoints.count
+        let results = await collectAll(repository.prayerTimes(dateComponents: dateComponents,
+            coordinates: coordinates, calculationMethod: .muslimWorldLeague,
+            madhab: .hanafi, adjustment: .zero, timeZoneIdentifier: "Europe/London"))
+        let expected = try XCTUnwrap(LocalPrayerTimesCalculator.calculate(dateComponents: dateComponents,
+            coordinates: coordinates, calculationMethod: .muslimWorldLeague,
+            madhab: .hanafi, adjustment: .zero, timeZoneIdentifier: "Europe/London"))
+        XCTAssertEqual(results.count, 1)
+        XCTAssertEqual(results.first?.prayerTimes, expected)
+        XCTAssertEqual(client.requestedEndpoints.count, before)
+    }
+
 }
 
 // QMİ is an optional published timetable, not another AlAdhan calculation preset.
@@ -166,6 +186,58 @@ final class MinberPrayerTimetableTests: XCTestCase {
         XCTAssertEqual(standard.timeZoneIdentifier, "Asia/Baku")
         XCTAssertEqual(standard.hijriDate, HijriDate(day: 8, month: .jumadaAlThani, year: 1448))
     }
+    @MainActor func testManualAdjustmentsReusePublishedTimetableForBakuAndGanja() async throws {
+        for (name, slug, coordinates) in [
+            ("Baku", "baki", Coordinates(latitude: 40.4093, longitude: 49.8671)),
+            ("Ganja", "gence", Coordinates(latitude: 40.6828, longitude: 46.3606))
+        ] {
+            let client = MockAPIClient()
+            let directoryJSON = "{\"Cities\":[{\"city\":\"\(slug)\",\"name\":\"\(name)\"}]}"
+            let directory = try JSONDecoder().decode(MinberDirectoryDTO.self, from: Data(directoryJSON.utf8))
+            let sample = try month()
+            let response = MinberMonthDTO(Info: sample.Info, CityInfo: .init(name: name), PrayerTimes: sample.PrayerTimes)
+            client.handler = { endpoint in
+                if endpoint is MinberDirectoryEndpoint { return directory }
+                return response
+            }
+            let city = City(id: slug, name: name, countryCode: "AZ", coordinates: coordinates, timeZoneIdentifier: "Asia/Baku")
+            let cache = InMemoryCacheStore()
+            let repository = PrayerTimesRepository(service: PrayerTimesService(apiClient: client), cacheStore: cache)
+            // Start with an adjustment already enabled: only raw times must be cached.
+            var first: PrayerTimes?
+            for await result in repository.prayerTimes(dateComponents: date, coordinates: coordinates,
+                calculationMethod: .qmiMinber, madhab: .hanafi,
+                adjustment: .zero.adjusting(.dhuhr, byMinutes: 5), city: city) {
+                first = result.prayerTimes
+            }
+            let baseline = try MinberPrayerTimetable.map(response, dateComponents: date,
+                coordinates: coordinates, madhab: .hanafi, adjustment: .zero)
+            XCTAssertEqual(try XCTUnwrap(first?.time(for: .dhuhr)).date,
+                           try XCTUnwrap(baseline.time(for: .dhuhr)).date.addingTimeInterval(300))
+            // Recreate the service (as after relaunch) and simulate provider failure.
+            client.handler = { _ in throw NetworkError.decodingFailed("Verification page") }
+            let offline = PrayerTimesRepository(service: PrayerTimesService(apiClient: client), cacheStore: cache)
+            for prayer in PrayerName.allCases {
+                for minutes in [5, -5, 0] {
+                    var resultTimes: PrayerTimes?
+                    for await result in offline.prayerTimes(dateComponents: date, coordinates: coordinates,
+                        calculationMethod: .qmiMinber, madhab: .hanafi,
+                        adjustment: .zero.adjusting(prayer, byMinutes: minutes), city: city) {
+                        XCTAssertNil(result.error)
+                        resultTimes = result.prayerTimes
+                    }
+                    let adjusted = try XCTUnwrap(resultTimes)
+                    for item in baseline.times {
+                        XCTAssertEqual(adjusted.time(for: item.name)?.date,
+                            item.date.addingTimeInterval(item.name == prayer ? Double(minutes * 60) : 0))
+                    }
+                    XCTAssertEqual(adjusted.sunrise, baseline.sunrise)
+                }
+            }
+            XCTAssertEqual(client.requestedEndpoints.count, 2, "Adjustments must not trigger requests")
+        }
+    }
+
     func testMapsBakuTimeAndAppliesExistingMinuteAdjustments() throws {
         let baseline = try MinberPrayerTimetable.map(month(), dateComponents: date, coordinates: coordinates, madhab: .hanafi, adjustment: .zero)
         let adjusted = try MinberPrayerTimetable.map(month(), dateComponents: date, coordinates: coordinates, madhab: .hanafi, adjustment: .zero.adjusting(.fajr, byMinutes: 3))
@@ -208,6 +280,17 @@ final class MinberPrayerTimetableTests: XCTestCase {
             XCTAssertEqual(result.hijriDate.month, expected)
         }
     }
+    func testCityMatchingKeepsWorkingWhenCanonicalMetadataUsesADistrictName() throws {
+        let migrated = City(id: "az|baku|sabail", name: "Baku", countryCode: "AZ",
+            coordinates: coordinates, timeZoneIdentifier: "Asia/Baku", canonicalPlaceID: "az|baku|sabail")
+        XCTAssertEqual(MinberPrayerTimetable.citySlug(for: migrated, coordinates: coordinates, directory: try directory()), "baki")
+        let translated = City(id: "az|baku|sabail", name: "Баку", countryCode: "AZ",
+            coordinates: coordinates, timeZoneIdentifier: "Asia/Baku", canonicalPlaceID: "az|baku|sabail",
+            localizedNames: ["en": "Baku"])
+        XCTAssertEqual(MinberPrayerTimetable.citySlug(for: translated, coordinates: coordinates, directory: try directory()), "baki")
+        XCTAssertNil(MinberPrayerTimetable.citySlug(for: migrated, coordinates: Coordinates(latitude: 51, longitude: 0), directory: try directory()))
+    }
+
     func testCityMatchingNeverDefaultsToBaku() throws {
         XCTAssertEqual(MinberPrayerTimetable.citySlug(for: city, coordinates: coordinates, directory: try directory()), "baki")
         let foreign = City(id: "gb-baku", name: "Baku", countryCode: "GB", coordinates: coordinates, timeZoneIdentifier: "UTC")
@@ -288,4 +371,6 @@ final class SunriseTests: XCTestCase {
         XCTAssertEqual(calendar.component(.minute, from: result.time(for: .fajr)!.date), 9)
         XCTAssertEqual(result.times.count, 5)
     }
+
+
 }

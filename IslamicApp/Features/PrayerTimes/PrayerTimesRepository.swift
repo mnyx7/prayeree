@@ -20,6 +20,22 @@ struct PrayerTimesRepository: PrayerTimesRepositoryProtocol {
         city: City? = nil,
         timeZoneIdentifier: String? = nil
     ) -> AsyncStream<PrayerTimesRepositoryResult> {
+        if calculationMethod == .qmiMinber {
+            return minberPrayerTimes(dateComponents: dateComponents, coordinates: coordinates,
+                                     madhab: madhab, adjustment: adjustment, city: city)
+        }
+        // A single calculated schedule drives UI, reminders and widgets. Never
+        // replace it with a provider's subtly different presets or an old cache.
+        if let zone = timeZoneIdentifier,
+           let local = LocalPrayerTimesCalculator.calculate(dateComponents: dateComponents,
+               coordinates: coordinates, calculationMethod: calculationMethod,
+               madhab: madhab, adjustment: adjustment, timeZoneIdentifier: zone) {
+            return AsyncStream { continuation in
+                continuation.yield(PrayerTimesRepositoryResult(prayerTimes: local,
+                    freshness: .calculated(fetchedAt: Date()), error: nil))
+                continuation.finish()
+            }
+        }
         let key = Self.cacheKey(
             dateComponents: dateComponents,
             coordinates: coordinates,
@@ -32,15 +48,6 @@ struct PrayerTimesRepository: PrayerTimesRepositoryProtocol {
         return AsyncStream { continuation in
             let task = Task {
                 let cached = await cacheStore.value(for: key, as: PrayerTimes.self)
-                let local = timeZoneIdentifier.flatMap {
-                    LocalPrayerTimesCalculator.calculate(dateComponents: dateComponents,
-                        coordinates: coordinates, calculationMethod: calculationMethod,
-                        madhab: madhab, adjustment: adjustment, timeZoneIdentifier: $0)
-                }
-                if cached == nil, let local {
-                    continuation.yield(PrayerTimesRepositoryResult(prayerTimes: local,
-                        freshness: .calculated(fetchedAt: Date()), error: nil))
-                }
                 if let cached {
                     continuation.yield(
                         PrayerTimesRepositoryResult(
@@ -74,14 +81,67 @@ struct PrayerTimesRepository: PrayerTimesRepositoryProtocol {
                                 error: networkError
                             )
                         )
-                    } else if let local {
-                        continuation.yield(PrayerTimesRepositoryResult(prayerTimes: local,
-                            freshness: .calculated(fetchedAt: Date()), error: networkError))
                     } else {
                         continuation.yield(
                             PrayerTimesRepositoryResult(prayerTimes: nil, freshness: .none, error: networkError)
                         )
                     }
+                }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    func savedMinberPrayerTimes(dateComponents: DateComponents, coordinates: Coordinates,
+                               madhab: MadhabOption, adjustment: PrayerAdjustment,
+                               city: City?) async -> PrayerTimes? {
+        let key = Self.cacheKey(dateComponents: dateComponents, coordinates: coordinates,
+                                calculationMethod: .qmiMinber, madhab: madhab,
+                                adjustment: .zero, city: city)
+        let saved = await cacheStore.value(for: key, as: PrayerTimes.self)
+        return saved?.value.applyingManualAdjustments(adjustment)
+    }
+
+    /// Cache the published times independently of personal offsets. A settings
+    /// change can then be applied locally, including after a provider outage.
+    private func minberPrayerTimes(
+        dateComponents: DateComponents, coordinates: Coordinates,
+        madhab: MadhabOption, adjustment: PrayerAdjustment, city: City?
+    ) -> AsyncStream<PrayerTimesRepositoryResult> {
+        let key = Self.cacheKey(dateComponents: dateComponents, coordinates: coordinates,
+                                calculationMethod: .qmiMinber, madhab: madhab,
+                                adjustment: .zero, city: city)
+        return AsyncStream { continuation in
+            let task = Task {
+                let cached = await cacheStore.value(for: key, as: PrayerTimes.self)
+                if let cached {
+                    continuation.yield(PrayerTimesRepositoryResult(
+                        prayerTimes: cached.value.applyingManualAdjustments(adjustment),
+                        freshness: .cached(fetchedAt: cached.fetchedAt), error: nil))
+                    // Match the service's 15-minute refresh interval. Adjusting
+                    // minutes does not itself require another network request.
+                    if Date().timeIntervalSince(cached.fetchedAt) < 900 {
+                        continuation.finish()
+                        return
+                    }
+                }
+                do {
+                    let published = try await service.fetchPrayerTimes(
+                        dateComponents: dateComponents, coordinates: coordinates,
+                        calculationMethod: .qmiMinber, madhab: madhab,
+                        adjustment: .zero, city: city)
+                    guard !Task.isCancelled else { continuation.finish(); return }
+                    await cacheStore.save(published, for: key)
+                    continuation.yield(PrayerTimesRepositoryResult(
+                        prayerTimes: published.applyingManualAdjustments(adjustment),
+                        freshness: .fresh(fetchedAt: Date()), error: nil))
+                } catch {
+                    let error = (error as? NetworkError) ?? .transportError(error.localizedDescription)
+                    continuation.yield(PrayerTimesRepositoryResult(
+                        prayerTimes: cached?.value.applyingManualAdjustments(adjustment),
+                        freshness: cached.map { .cached(fetchedAt: $0.fetchedAt) } ?? .none,
+                        error: error))
                 }
                 continuation.finish()
             }

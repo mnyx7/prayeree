@@ -7,7 +7,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@:%2$@"
           }
         },
@@ -18,6 +18,12 @@
           }
         },
         "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@:%2$@"
+          }
+        },
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@:%2$@"
@@ -37,6 +43,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayə %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayah %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الآية %@"
           }
         }
       }
@@ -490,6 +508,18 @@
             "state" : "translated",
             "value" : "Quran.Foundation"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quran.Foundation"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quran.Foundation"
+          }
         }
       }
     },
@@ -635,6 +665,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Davam etmək üçün toxunun"
+          }
+        }
+      }
+    },
+    "%lld:%lld" : {
+      "extractionState" : "manual",
+      "comment" : "Language-neutral numeric/reference format. Preserve all format arguments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:%lld"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:%lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:%lld"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:%lld"
           }
         }
       }

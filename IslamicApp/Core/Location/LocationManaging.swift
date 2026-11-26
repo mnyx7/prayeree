@@ -27,4 +27,15 @@ protocol LocationManaging: AnyObject {
     /// Forward-geocodes a free-text query (e.g. "Istanbul, Turkey") into
     /// candidate cities — powers manual city search without a bundled dataset.
     func searchCities(matching query: String) async throws -> [City]
+    func localizedCity(_ city: City, locale: Locale) async throws -> City
+}
+
+// Keeps lightweight test and preview managers source-compatible.
+extension LocationManaging {
+    func localizedCity(_ city: City, locale: Locale) async throws -> City {
+        guard let result = try await reverseGeocodedCity(for: city.coordinates) else {
+            throw LocationError.reverseGeocodingFailed
+        }
+        return result
+    }
 }

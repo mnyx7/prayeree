@@ -5,10 +5,22 @@
       "comment" : "Bundle display name",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İslam bələdçisi"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Islamic Companion"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исламский спутник"
           }
         }
       }

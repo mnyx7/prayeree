@@ -41,16 +41,16 @@ final class SettingsStoreTests: XCTestCase {
         }
 
         let samples = [
-            ("en", "Settings", "Search Quran", "# Contact and support"),
-            ("ar", "الإعدادات", "البحث في القرآن", "# التواصل والدعم"),
-            ("ru", "Настройки", "Поиск по Корану", "# Контакты и поддержка"),
-            ("az", "Parametrlər", "Quranda axtarış", "# Əlaqə və dəstək")
+            ("en", "Settings", "Search Quran", "# Contact and support", "Islamic Companion"),
+            ("ar", "الإعدادات", "البحث في القرآن", "# التواصل والدعم", "Islamic Companion"),
+            ("ru", "Настройки", "Поиск по Корану", "# Контакты и поддержка", "Исламский спутник"),
+            ("az", "Parametrlər", "Quranda axtarış", "# Əlaqə və dəstək", "İslam bələdçisi")
         ]
-        for (language, settings, search, supportHeading) in samples {
+        for (language, settings, search, supportHeading, appName) in samples {
             UserDefaults.standard.set(language, forKey: key)
             XCTAssertEqual(String(localized: LocalizedKey.Settings.tabTitle), settings, language)
             XCTAssertEqual(String(localized: LocalizedStringResource("Search Quran", locale: LocalizationManager.locale)), search, language)
-            XCTAssertEqual(String(localized: LocalizedKey.Settings.aboutUsAppName), "Islamic Companion", language)
+            XCTAssertEqual(String(localized: LocalizedKey.Settings.aboutUsAppName), appName, language)
             let support = String(localized: LocalizedStringResource("settings.support_body", locale: LocalizationManager.locale))
             XCTAssertTrue(support.hasPrefix(supportHeading), language)
             XCTAssertTrue(support.contains("Islamic Companion"), language)
